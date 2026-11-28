@@ -1,0 +1,12 @@
+# Work files
+work/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / temp
+*.log
+*.tmp
+.opencode/

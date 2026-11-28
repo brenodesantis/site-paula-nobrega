@@ -1,0 +1,1614 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Studio Paula Nóbrega - Escola de dança em Brasília. Dança para todos os corpos e idades.">
+  <meta name="theme-color" content="#F2ECF5">
+  <link rel="canonical" href="https://studiopaulanobrega.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Studio Paula Nóbrega">
+  <meta property="og:description" content="Escola de dança em Brasília. Dança para todos os corpos e idades.">
+  <meta property="og:image" content="https://studiopaulanobrega.com.br/hero-novo.webp">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Studio Paula Nóbrega</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DanceSchool",
+    "name": "Studio Paula Nóbrega",
+    "description": "Escola de dança em Brasília. Dança para todos os corpos e idades.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Brasília",
+      "addressRegion": "DF",
+      "addressCountry": "BR"
+    },
+    "telephone": "+55 61 9931-3330",
+    "sameAs": [
+      "https://www.instagram.com/studiopaulanobrega",
+      "https://www.facebook.com/profile.php?id=61565109530136"
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --fundo: #F2ECF5;
+      --superficie: #FFFFFF;
+      --roxo-texto: #1C0644;
+      --rosa-apoio: #BD8E84;
+      --ametista: #B280DE;
+      --lilas: #DFCCDD;
+      --pessego: #AACBC1;
+      --gradiente-marca: linear-gradient(90deg, #B280DE, #BD8E84);
+      --borda: rgba(178, 119, 120, 0.35);
+      --sombra: 0 10px 30px rgba(28, 6, 68, 0.08);
+      --nav-bg: rgba(247, 240, 234, 0.9);
+      --whats: #25D366;
+    }
+
+    * { box-sizing: border-box; }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 10000; padding: 0.5rem 1rem; background: var(--roxo-texto); color: #fff; border-radius: 0 0 0.5rem 0; }
+    .skip-link:focus { left: 0; }
+    :focus-visible { outline: 2px solid var(--ametista); outline-offset: 2px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Ubuntu", system-ui, -apple-system, sans-serif;
+      background: var(--fundo);
+      color: var(--roxo-texto);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    h1, h2, h3, .nav-brand, .btn, .nav-link { font-family: "Montserrat", system-ui, sans-serif; }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 0.75rem; }
+    h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
+    p { margin: 0 0 1rem; }
+    .container { width: min(1100px, 100% - 2rem); margin: 0 auto; overflow: hidden; }
+    .section { padding: 5rem 0; scroll-margin-top: 0; }
+    .section-alt { background: color-mix(in srgb, var(--superficie) 45%, transparent); }
+    .center { text-align: center; }
+
+    /* Navbar */
+    .site-header {
+      position: fixed; top: 1rem; left: 0; right: 0; z-index: 50;
+      background: transparent;
+      border: none;
+      transition: transform 0.35s ease;
+    }
+    .site-header.header-hidden { transform: translateY(-120%); }
+
+    /* Pílula flutuante */
+    .pill-nav {
+      width: min(900px, calc(100% - 2rem));
+      margin: 0 auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0.3rem 1.5rem;
+      border-radius: 999px;
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      box-shadow: 0 8px 24px rgba(28, 6, 68, 0.10);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pill-nav:hover {
+      box-shadow: 0 14px 36px rgba(28, 6, 68, 0.14);
+    }
+
+    .nav-left, .nav-secondary {
+      display: flex; align-items: center; gap: 1.1rem;
+    }
+    .nav-right {
+      display: flex; align-items: center; justify-content: flex-end; gap: 1rem;
+    }
+    .nav-utils { display: flex; align-items: center; gap: 0.5rem; position: absolute; right: 1.5rem; top: 50%; transform: translateY(-50%); }
+    .nav-brand { grid-column: 2; grid-row: 1; justify-self: center; display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 700; }
+    .nav-logo { width: auto; height: 55.65px; max-height: 55.65px; object-fit: contain; border-radius: 8px; flex: 0 0 auto; margin: 0.2px 0 -9.8px; align-self: center; }
+    .logo-stack { display: inline-flex; align-items: center; line-height: 0; }
+    .logo-stack .logo-branca { display: none; }
+
+    /* Navbar sobre o hero (fundo escuro): texto e logo claros */
+    .site-header.over-hero .pill-nav {
+      background: rgba(0, 0, 0, 0.32);
+      border-color: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.21);
+    }
+    /* Navbar depois do hero (fundo claro): barra de vidro clara */
+    .site-header:not(.over-hero) .pill-nav {
+      background: rgba(255, 255, 255, 0.54);
+      border-color: rgba(178, 119, 120, 0.21);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(28, 6, 68, 0.10);
+    }
+    .site-header.over-hero .nav-link,
+    .site-header.over-hero .nav-brand {
+      color: #FFFFFF;
+    }
+    .site-header.over-hero .icon-btn {
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .site-header.over-hero .logo-preta { display: none; }
+    .site-header.over-hero .logo-branca { display: inline-block; }
+
+    .nav-links { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-links-left { grid-column: 1; grid-row: 1; justify-self: end; }
+    .nav-links-right { grid-column: 3; grid-row: 1; justify-self: start; }
+    .nav-link { text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    .nav-link:hover, .nav-link:focus-visible { color: var(--rosa-apoio); }
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 999px;
+      border: 1px solid var(--borda); background: transparent; cursor: pointer;
+    }
+    .icon-btn:hover { background: color-mix(in srgb, var(--rosa-apoio) 12%, transparent); }
+    .menu-btn { display: none; }
+    .mobile-panel { display: none; border-top: 1px solid color-mix(in srgb, var(--borda) 55%, transparent); background: color-mix(in srgb, var(--fundo) 65%, transparent); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); }
+    .mobile-panel.open { display: block; }
+    .mobile-links { display: grid; gap: 0.2rem; padding: 0.75rem 1rem 1rem; }
+    .mobile-links a { padding: 0.75rem 0.5rem; text-decoration: none; font-family: "Montserrat", sans-serif; font-weight: 500; border-radius: 0.5rem; }
+    .mobile-links a:hover { background: color-mix(in srgb, var(--rosa-apoio) 12%, transparent); }
+
+    /* Abertura */
+    .hero {
+      min-height: 100vh; display: flex; align-items: flex-end; justify-content: center;
+      text-align: center; padding: 7rem 1rem 4rem;
+      background: var(--fundo) url('hero-novo.webp') center/cover no-repeat;
+      position: relative;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: transparent;
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: 760px; }
+    .hero-logo { width: clamp(140px, 24vw, 220px); height: auto; }
+    .logo-fade { opacity: 0; animation: logoFade 1.2s ease forwards; }
+    @keyframes logoFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0.2rem 0 0; }
+    .hero .slogan { font-size: min(1.55rem, calc((100vw - 2.5rem) / 22.5)); font-weight: 700; -webkit-text-stroke: 0.3px currentColor; color: #FFFFFF; margin: 0; max-width: none; white-space: nowrap; text-wrap: nowrap; overflow-wrap: normal; word-break: keep-all; text-shadow: 0 2px 12px rgba(0,0,0,0.75), 0 4px 24px rgba(0,0,0,0.5); }
+    .hero .slogan .slogan-line { display: inline; }
+    /* Com 21px ou menos de fonte, a frase quebra depois de "liberdade" e passa a 24px */
+    @media (max-width: 512.5px) {
+      .hero .slogan { font-size: min(24px, calc((100vw - 2rem) / 11.6)); white-space: normal; text-wrap: wrap; }
+      .hero .slogan .slogan-line { display: block; }
+    }
+    .hero-cta { margin-top: 1.25rem; }
+    .hero-cta .btn { font-size: 1.116rem; padding: 0.96rem 1.5rem; }
+
+    /* Botões */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.8rem 1.25rem; border-radius: 999px; font-weight: 600; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer; font-size: 0.93rem; background: transparent;
+    }
+    .btn-primary { background: var(--gradiente-marca); color: #fff; box-shadow: 0 6px 18px rgba(141, 67, 150, 0.25); transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(141, 67, 150, 0.35); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-secondary { color: var(--roxo-texto); border-color: var(--roxo-texto); transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
+    .btn-secondary:hover, .grade-btn:hover { background: color-mix(in srgb, var(--rosa-apoio) 12%, transparent); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(28, 6, 68, 0.1); }
+    .btn-secondary:active, .grade-btn:active { transform: translateY(0); }
+    .btn-map { padding: 0.55rem 0.8rem; font-size: 0.85rem; white-space: nowrap; }
+    .btn-whats { background: var(--whats); color: #fff; border-color: var(--whats); }
+    .btn-whats:hover { filter: brightness(0.97); }
+    .btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+    /* Unidades */
+    .units-list { display: grid; gap: 1.25rem; margin-top: 2rem; }
+    .unit-card { background: color-mix(in srgb, var(--superficie) 48%, transparent); border: 1px solid color-mix(in srgb, var(--borda) 50%, transparent); border-radius: 1rem; box-shadow: var(--sombra); overflow: hidden; backdrop-filter: blur(20px) saturate(190%); -webkit-backdrop-filter: blur(20px) saturate(190%); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .unit-card:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(28, 6, 68, 0.12); }
+    .unit-main { display: flex; gap: 1rem; padding: 1rem; align-items: center; }
+    .unit-photo-wrap { position: relative; flex: 0 0 auto; border-radius: 0.75rem; overflow: hidden; cursor: pointer; }
+    .unit-photo-wrap .unit-photo { display: block; width: 178px; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 0.75rem; background: color-mix(in srgb, var(--rosa-apoio) 12%, var(--fundo)); transition: filter 0.25s ease, transform 0.25s ease; }
+    .unit-photo-wrap:hover .unit-photo { filter: brightness(0.55); }
+    .unit-photo-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #FFFFFF; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 1rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      opacity: 0; transition: opacity 0.25s ease;
+      pointer-events: none;
+      border-radius: 0.75rem;
+    }
+    .unit-photo-wrap:hover .unit-photo-overlay { opacity: 1; }
+    .unit-info { flex: 1 1 auto; min-width: 0; }
+    /* O título tem prioridade: nunca é cortado nem reduzido */
+    .unit-info h3 { margin: 0 0 0.2rem; font-size: 1.5rem; max-height: none; overflow: visible; }
+    /* Endereço em caixa de altura fixa (3 linhas): não altera o tamanho do card */
+    .unit-address { margin: 0; font-size: 16px; line-height: 1.6; color: var(--rosa-apoio); display: flex; align-items: flex-start; gap: 0.4rem; height: 5rem; overflow: hidden; }
+    .unit-address svg { width: 20px; height: 20px; flex: 0 0 auto; margin-top: 0.2em; }
+    .unit-actions { display: flex; flex-direction: column; gap: 0.5rem; align-items: stretch; flex: 0 0 auto; min-width: 290px; }
+    .grade-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .grade-btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 0.9rem;
+      border-radius: 999px; border: 1px solid var(--roxo-texto); background: transparent;
+      cursor: pointer; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 0.88rem;
+      transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .grade-btn[aria-expanded="true"] { background: var(--gradiente-marca); color: #fff; border-color: transparent; }
+    .grade-btn.is-dimmed { opacity: 0.45; }
+
+    .grade-panel { overflow: hidden; height: 0; transition: height 0.35s ease; border-top: 1px solid transparent; }
+    .grade-panel.open { border-top-color: var(--borda); }
+    .grade-inner { padding: 1rem 1.25rem 1.25rem; }
+    .grade-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .grade-header h4 { margin: 0; font-size: 1rem; }
+    /* Grade semanal (desktop, acima de 720px) */
+    .schedule-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .schedule-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+    }
+    .schedule-table th, .schedule-table td {
+      padding: 0.45rem 0.4rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid color-mix(in srgb, var(--borda) 45%, transparent);
+    }
+    .schedule-table thead th {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--rosa-apoio);
+      border-bottom-color: var(--borda);
+      white-space: nowrap;
+    }
+    .schedule-table tbody th {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--roxo-texto);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .schedule-table .col-time { width: 4.6rem; }
+    .schedule-table tbody tr:last-child th, .schedule-table tbody tr:last-child td { border-bottom: 0; }
+    .slot.is-empty { background: color-mix(in srgb, var(--fundo) 30%, transparent); }
+    /* Em telas médias a tabela fica estreita: fontes e espaçamentos menores */
+    @media (min-width: 721px) and (max-width: 900px) {
+      .schedule-table th, .schedule-table td { padding: 0.4rem 0.3rem; }
+      .schedule-table .col-time { width: 4.1rem; }
+      .schedule-table tbody th { font-size: 0.72rem; }
+      .aula { padding: 0.3rem 0.4rem; }
+      .aula-time { font-size: 0.66rem; white-space: normal; }
+      .aula-name { font-size: 0.75rem; }
+      .aula-age, .aula-rule { font-size: 0.62rem; }
+    }
+    /* Card flutuante da aula: cor da paleta do studio conforme o público */
+    .aula {
+      display: block;
+      padding: 0.45rem 0.55rem;
+      border-radius: 0.7rem;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--lilas) 14%, var(--superficie)) 0%, color-mix(in srgb, var(--lilas) 6%, var(--superficie)) 100%);
+      border: 1px solid color-mix(in srgb, var(--lilas) 40%, transparent);
+      border-left: 3px solid var(--lilas);
+      box-shadow: 0 6px 16px rgba(28, 6, 68, 0.10);
+    }
+    .aula.adulto {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--ametista) 14%, var(--superficie)) 0%, color-mix(in srgb, var(--ametista) 6%, var(--superficie)) 100%);
+      border-color: color-mix(in srgb, var(--ametista) 40%, transparent);
+      border-left-color: var(--ametista);
+      box-shadow: 0 6px 16px rgba(28, 6, 68, 0.10);
+    }
+    .aula + .aula { margin-top: 0.3rem; }
+    .aula-time { display: block; font-size: 0.72rem; font-weight: 700; color: var(--roxo-texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .aula-name { display: block; margin-top: 0.12rem; font-size: 0.8rem; line-height: 1.25; overflow-wrap: anywhere; }
+    .aula-age, .aula-rule { display: block; margin-top: 0.12rem; font-size: 0.68rem; line-height: 1.25; color: var(--rosa-apoio); overflow-wrap: anywhere; }
+    .aula-rule { font-size: 0.64rem; opacity: 0.9; }
+    .skeleton-block { display: grid; gap: 0.6rem; padding: 1rem 0; }
+    .skeleton-line { height: 14px; border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--rosa-apoio) 15%, var(--fundo)) 25%, color-mix(in srgb, var(--rosa-apoio) 30%, var(--fundo)) 50%, color-mix(in srgb, var(--rosa-apoio) 15%, var(--fundo)) 75%); background-size: 200% 100%; animation: skeleton-shimmer 1.2s infinite; }
+    .skeleton-line.short { width: 60%; }
+    @keyframes skeleton-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .grade-disclaimer { margin: 0 0 1rem; padding: 0.75rem 1rem; background: color-mix(in srgb, var(--pessego) 18%, var(--superficie)); border: 1px solid color-mix(in srgb, var(--pessego) 45%, transparent); border-radius: 0.75rem; font-size: 0.85rem; color: var(--roxo-texto); line-height: 1.5; }
+    .grade-disclaimer strong { color: var(--roxo-texto); }
+
+    /* Grade de horários dinâmica (acordeão por unidade) */
+    .grade-blocks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 0.5rem; }
+    .grade-block { position: relative; display: flex; flex-direction: column; }
+    .grade-block.is-full { grid-column: 1 / -1; }
+    .grade-block.is-paired { grid-column: auto; }
+    .grade-block-tab {
+      display: inline-block;
+      vertical-align: bottom;
+      align-self: flex-start;
+      padding: 0.4rem 1rem;
+      border-radius: 16px 16px 0 0;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: calc(0.9rem + 7px);
+      color: #1C0644;
+      margin-bottom: 0;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .grade-block-tab.gradient { background: #AACBC1; color: #1C0644; }
+    .grade-block-tab.peach { background: #AACBC1; color: #1C0644; }
+    .grade-block-card {
+      background: #FFFFFF;
+      border-radius: 0 16px 16px 16px;
+      box-shadow: 0 6px 20px rgba(28, 6, 68, 0.10);
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border: 1px solid color-mix(in srgb, var(--borda) 45%, transparent);
+      flex: 1 1 auto;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .grade-cell {
+      flex: 1 1 200px;
+      min-width: 180px;
+      background: #FCFAF8;
+      border: 1px solid color-mix(in srgb, var(--borda) 45%, transparent);
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      align-items: flex-start;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .grade-cell-name { font-size: calc(0.95rem * 1.15); font-weight: 400; color: #1C0644; }
+    .grade-cell-time { font-size: 1.25rem; font-weight: 700; color: #1C0644; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .grade-cell-pill { display: inline-block; border-radius: 999px; background: transparent; border: 2px solid #BD8E84; color: #1C0644; font-size: calc(0.78rem * 1.15); font-weight: 700; padding: 0.15rem 0.6rem; }
+    @media (max-width: 720px) {
+      .grade-block-card { flex-direction: row; flex-wrap: wrap; gap: 0.6rem; padding: 0.8rem; }
+      .grade-cell { flex: 1 1 calc(50% - 0.3rem); min-width: 0; padding: 0.5rem 0.6rem; }
+      .grade-block.is-single .grade-cell { flex: 1 1 100%; }
+      .grade-cell-name { font-size: calc(0.76rem * 1.15); }
+      .grade-cell-time { font-size: 0.9rem; }
+      .grade-cell-pill { font-size: calc(0.62rem * 1.15); padding: 0.12rem 0.48rem; }
+      .grade-block-tab { font-size: calc(0.72rem + 7px); padding: 0.32rem 0.8rem; }
+    }
+
+    .unit-title-row { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: nowrap; margin-bottom: 0.25rem; }
+    .btn-ver-fotos { display: none; font-size: 0.82rem; white-space: nowrap; text-decoration: underline; color: var(--rosa-apoio); background: none; border: none; padding: 0; border-radius: 0; cursor: pointer; box-shadow: none; flex-shrink: 0; }
+
+    /* Galeria de fotos (lightbox) */
+    .galeria-modal { position: fixed; inset: 0; z-index: 9998; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.85); padding: 1rem; }
+    .galeria-modal.open { display: flex; }
+    .galeria-content { position: relative; max-width: min(90vw, 900px); max-height: 90vh; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+    .galeria-img { max-width: 100%; max-height: 70vh; border-radius: 0.75rem; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.5); background: #fff; }
+    .galeria-close { position: absolute; top: 0.5rem; right: 0.5rem; width: 60px; height: 60px; border: none; background: transparent; color: #fff; font-size: 2.625rem; font-weight: 400; cursor: pointer; display: flex; align-items: center; justify-content: center; text-shadow: 0 2px 8px rgba(0,0,0,0.8); transition: opacity 0.2s ease, transform 0.2s ease; }
+    .galeria-close:hover { opacity: 0.7; transform: scale(1.1); }
+    .galeria-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 66px; height: 66px; border: none; background: transparent; color: #fff; font-size: 3.375rem; font-weight: 400; cursor: pointer; display: flex; align-items: center; justify-content: center; text-shadow: 0 2px 8px rgba(0,0,0,0.8); transition: opacity 0.2s ease, transform 0.2s ease; }
+    .galeria-nav.prev { left: 0.5rem; }
+    .galeria-nav.next { right: 0.5rem; }
+    .galeria-nav:hover { opacity: 0.7; transform: translateY(-50%) scale(1.1); }
+    .galeria-counter { color: #fff; font-size: 0.9rem; opacity: 0.85; }
+    @media (max-width: 720px) {
+      .galeria-nav.prev { left: 0.25rem; }
+      .galeria-nav.next { right: 0.25rem; }
+      .galeria-close { top: 0.25rem; right: 0.25rem; }
+    }
+
+    /* Contato e geral */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1rem; margin-top: 2rem; text-align: center; }
+    .stat { position: relative; border-radius: 1rem; display: grid; gap: 0.25rem; justify-items: center; overflow: visible; }
+    .stat-icon { display: block; width: 51px; height: 51px; margin: 0 auto 0.35rem; color: var(--rosa-apoio); transform-origin: center; }
+    /* Animações dos ícones (lucide-animated, MIT — replicadas em CSS puro) */
+    .stat-icon { position: relative; transform-origin: center; overflow: visible; transition: transform 0.3s ease; }
+    .stat:hover .stat-icon { transform: scale(1.08) translateY(-3px); }
+
+    /* Troféu: balanço sutil (eixo na base, toca uma vez no hover) */
+    .stat:nth-child(1) .stat-icon { transform-origin: bottom center; }
+    .stat:nth-child(1):hover .stat-icon { animation: icon-trophy-swing 0.6s ease; }
+    @keyframes icon-trophy-swing {
+      0% { transform: scale(1) translateY(0) rotate(0deg); }
+      25% { transform: scale(1.08) translateY(-3px) rotate(-8deg); }
+      50% { transform: scale(1.08) translateY(-3px) rotate(8deg); }
+      75% { transform: scale(1.08) translateY(-3px) rotate(-4deg); }
+      100% { transform: scale(1.08) translateY(-3px) rotate(0deg); }
+    }
+
+    /* Usuários (lucide-animated): translateX spring nas 2 paths da direita */
+    .stat:nth-child(2) .stat-icon .users-anim {
+      transform-origin: center;
+      transform: translateX(-6px);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+    .stat:nth-child(2):hover .stat-icon .users-anim {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    /* Calendário (lucide-animated calendar-days): dots pulsando */
+    .stat:nth-child(3) .stat-icon .dot {
+      transform-origin: center;
+    }
+    .stat:nth-child(3):hover .stat-icon .dot {
+      animation: icon-calendar-dot 0.4s ease;
+    }
+    .stat:nth-child(3) .stat-icon .dot:nth-of-type(1) { animation-delay: 0s; }
+    .stat:nth-child(3) .stat-icon .dot:nth-of-type(2) { animation-delay: 0.1s; }
+    .stat:nth-child(3) .stat-icon .dot:nth-of-type(3) { animation-delay: 0.2s; }
+    .stat:nth-child(3) .stat-icon .dot:nth-of-type(4) { animation-delay: 0.3s; }
+    .stat:nth-child(3) .stat-icon .dot:nth-of-type(5) { animation-delay: 0.4s; }
+    .stat:nth-child(3) .stat-icon .dot:nth-of-type(6) { animation-delay: 0.5s; }
+    @keyframes icon-calendar-dot {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.6); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Casinha (lucide-animated home): porta se desenha */
+    .stat:nth-child(4) .stat-icon .home-door {
+      stroke-dasharray: 30;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.6s ease;
+    }
+    .stat:nth-child(4):hover .stat-icon .home-door {
+      animation: icon-home-door 0.6s ease;
+    }
+    @keyframes icon-home-door {
+      0% { stroke-dashoffset: 30; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .stat-number { font-family: "Montserrat", sans-serif; font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; color: var(--roxo-texto); line-height: 1.1; }
+    .stat-label { font-size: calc(0.7rem + 4px); color: var(--rosa-apoio); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @keyframes stat-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .stats-row { animation: stat-in 0.8s ease both; }
+    @media (prefers-reduced-motion: reduce) { .stats-row { animation: none; } }
+    @media (max-width: 720px) { .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; } }
+    .card { background: color-mix(in srgb, var(--superficie) 52%, transparent); border: 1px solid color-mix(in srgb, var(--borda) 55%, transparent); border-radius: 1rem; padding: 1.25rem; box-shadow: var(--sombra); backdrop-filter: blur(20px) saturate(200%); -webkit-backdrop-filter: blur(20px) saturate(200%); transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease; }
+    .about-photo { width: 77%; aspect-ratio: 4 / 3; object-fit: cover; object-position: left center; border-radius: 1rem; box-shadow: var(--sombra); display: block; margin: 0 auto; }
+    /* Título + texto na mesma coluna, para a foto centralizar em relação aos dois */
+    .sobre-grid { align-items: center; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(28, 6, 68, 0.14); }
+    .contact-list { display: grid; gap: 0.9rem; }
+    .contact-list strong { display: block; font-family: "Montserrat", sans-serif; margin-bottom: 0.1rem; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+    .muted { color: var(--rosa-apoio); }
+    footer { padding: 2rem 0 2.5rem; border-top: 1px solid var(--borda); color: var(--rosa-apoio); font-size: 0.9rem; text-align: center; }
+
+    @media (max-width: 900px) {
+      .unit-main { flex-wrap: wrap; }
+      .unit-actions { min-width: 100%; }
+      /* Navbar: logo central — sem espaço para os links, usa o menu ☰ */
+      .nav-left, .nav-secondary, .nav-links, .nav-cta-desktop { display: none; }
+      .menu-btn { display: inline-flex; }
+      .pill-nav { gap: 0.5rem; }
+    }
+    @media (max-width: 720px) {
+      .nav-left, .nav-secondary, .nav-links, .nav-cta-desktop { display: none; }
+      .pill-nav { gap: 0.5rem; padding: 0.5rem 0.9rem; }
+      .nav-utils { right: 0.9rem; }
+      .nav-right { justify-content: flex-end; }
+      .menu-btn { display: inline-flex; }
+      .section { padding: 4rem 0; }
+      /* Sobre: foto sempre abaixo do texto no celular, sem sobreposição */
+      .about-photo { width: 100%; margin: 1.25rem 0 0; }
+      /* Foto + título na mesma linha; endereço (e botões) ocupam a largura toda */
+      .unit-main { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); align-items: start; gap: 0.75rem; position: relative; }
+      .unit-photo-wrap { display: none; }
+      .unit-info { display: contents; }
+      .unit-info h3 { grid-column: 1 / -1; grid-row: 1; color: #1C0644; margin: 0; font-size: clamp(1rem, 5vw, 1.25rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
+      .unit-address { grid-column: 1 / -1; grid-row: 2; font-size: 16px; }
+      .unit-address svg { width: 18px; height: 18px; }
+      .unit-actions { grid-column: 1 / -1; grid-row: 2; min-width: 0; width: auto; margin-top: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; align-self: start; }
+      .grade-buttons { display: flex; flex-direction: row; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+  .btn-ver-fotos { display: inline; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .btn-map { flex: 1 1 100%; align-self: stretch; padding: 0.45rem 0.7rem; font-size: calc(0.8rem + 3px); white-space: normal; }
+      .grade-btn { padding: 0.5rem 0.75rem; font-size: calc(0.82rem + 3px); }
+      .hero-cta .btn { width: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .logo-fade { animation: none; opacity: 1; transform: none; }
+      .grade-panel { transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* Largura uniforme da coluna de botões (Nossas Unidades) */
+    .unit-card .unit-actions {
+      width: 320px;
+      min-width: 320px;
+      flex: 0 0 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+    .unit-card .grade-buttons {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      width: 100%;
+    }
+    .unit-card .grade-btn {
+      flex: 1 1 auto;
+      min-height: 40px;
+      white-space: nowrap;
+    }
+    .unit-card .btn-map {
+      width: 100%;
+      align-self: stretch;
+      min-height: 40px;
+      font-size: 0.88rem;
+      padding: 0.6rem 0.9rem;
+    }
+
+    @media (max-width: 720px) {
+      .unit-card .unit-actions { width: auto; min-width: 0; flex: 0 0 auto; }
+      .unit-card .grade-buttons { flex-wrap: wrap; }
+      .unit-card .grade-btn { flex: 1 1 auto; }
+      .unit-card .btn-map { width: 100%; align-self: stretch; }
+    }
+
+    /* Dias empilhados (celular): cada dia vira uma coluna com seus cards */
+    .week-mobile { display: none; }
+    .week-days { display: grid; gap: 0.85rem; }
+    .day-block {
+      border: 1px solid color-mix(in srgb, var(--borda) 55%, transparent);
+      background: color-mix(in srgb, var(--superficie) 42%, transparent);
+      border-radius: 1rem;
+      padding: 0.9rem 0.9rem 0.85rem;
+      box-shadow: var(--sombra);
+    }
+    .day-block-title {
+      margin: 0 0 0.6rem;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--rosa-apoio);
+    }
+    .day-block-list { display: grid; gap: 0.5rem; }
+    .tab-lesson {
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.6rem; align-items: start;
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.75rem;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--lilas) 14%, var(--superficie)) 0%, color-mix(in srgb, var(--lilas) 6%, var(--superficie)) 100%);
+      border: 1px solid color-mix(in srgb, var(--lilas) 40%, transparent);
+      border-left: 3px solid var(--lilas);
+      box-shadow: 0 6px 16px rgba(28, 6, 68, 0.10);
+    }
+    .tab-lesson.adulto {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--ametista) 14%, var(--superficie)) 0%, color-mix(in srgb, var(--ametista) 6%, var(--superficie)) 100%);
+      border-color: color-mix(in srgb, var(--ametista) 40%, transparent);
+      border-left-color: var(--ametista);
+      box-shadow: 0 6px 16px rgba(28, 6, 68, 0.10);
+    }
+    .tab-time { font-size: 0.8rem; font-weight: 700; color: var(--roxo-texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tab-body { min-width: 0; }
+    .tab-name { display: block; font-size: 0.9rem; line-height: 1.3; overflow-wrap: anywhere; }
+    .tab-age, .tab-rule { display: block; margin-top: 0.15rem; font-size: 0.74rem; line-height: 1.3; color: var(--rosa-apoio); }
+    .tab-rule { font-size: 0.7rem; }
+
+    @media (max-width: 720px) {
+      .schedule-desktop { display: none; }
+      .week-mobile { display: block; }
+    }
+  
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="pill-nav">
+      <nav class="nav-links nav-links-left" aria-label="Navegação principal">
+        <a class="nav-link" href="#inicio">Início</a>
+        <a class="nav-link" href="#sobre">Sobre</a>
+      </nav>
+
+      <a href="#inicio" class="nav-brand" aria-label="Ir para o início">
+        <span class="logo-stack">
+          <img class="nav-logo logo-preta" src="logo-preta.webp" alt="Logo do Studio Paula Nóbrega">
+          <img class="nav-logo logo-branca" src="logo-branca.webp" alt="Logo do Studio Paula Nóbrega">
+        </span>
+      </a>
+
+      <nav class="nav-links nav-links-right" aria-label="Navegação secundária">
+        <a class="nav-link" href="#unidades">Unidades</a>
+        <a class="nav-link" href="#contato">Contato</a>
+      </nav>
+
+      <div class="nav-utils">
+          <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-panel" aria-label="Abrir menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+    </div>
+
+    <div class="mobile-panel" id="mobile-panel">
+      <nav class="mobile-links" aria-label="Navegação móvel">
+        <a href="#inicio" data-close-menu>Início</a>
+        <a href="#sobre" data-close-menu>Sobre</a>
+        <a href="#unidades" data-close-menu>Unidades</a>
+        <a href="#contato" data-close-menu>Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero" aria-label="Abertura">
+      <div class="hero-inner">
+        <h1 class="slogan"><span class="slogan-line">Dança é liberdade</span> <span class="slogan-line">para todo corpo e idade.</span></h1>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#unidades">Ver turmas e horários</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="prova-social" class="section">
+      <div class="container">
+        <div class="stats-row">
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"></path><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"></path><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"></path></svg>
+            <span class="stat-number">10+</span>
+            <span class="stat-label">anos de experiência</span>
+          </div>
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path class="users-anim" d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path class="users-anim" d="M16 3.128a4 4 0 0 1 0 7.744"></path></svg>
+            <span class="stat-number">500+</span>
+            <span class="stat-label">alunos atendidos</span>
+          </div>
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M3 10h18"></path><circle class="dot" cx="8" cy="14" r="1" fill="currentColor" stroke="none"></circle><circle class="dot" cx="12" cy="14" r="1" fill="currentColor" stroke="none"></circle><circle class="dot" cx="16" cy="14" r="1" fill="currentColor" stroke="none"></circle><circle class="dot" cx="8" cy="18" r="1" fill="currentColor" stroke="none"></circle><circle class="dot" cx="12" cy="18" r="1" fill="currentColor" stroke="none"></circle><circle class="dot" cx="16" cy="18" r="1" fill="currentColor" stroke="none"></circle></svg>
+            <span class="stat-number">20+</span>
+            <span class="stat-label">turmas por semana</span>
+          </div>
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path class="home-door" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path></svg>
+            <span class="stat-number">3</span>
+            <span class="stat-label">unidades no DF</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section section-alt">
+      <div class="container">
+        <div class="grid-2 sobre-grid">
+          <div>
+            <h2>Sobre o studio</h2>
+            <p>O Studio Paula Nóbrega é um espaço de dança em Brasília dedicado ao movimento, à expressão e ao acolhimento. Acreditamos que dançar é para todos os corpos e todas as idades, em um ambiente que valoriza tanto a técnica quanto a sensibilidade artística.</p>
+            <p>Nossas aulas incentivam autonomia, criatividade e bem-estar, respeitando o ritmo de cada pessoa e celebrando a diversidade de trajetórias que se encontram na dança.</p>
+          </div>
+          <img class="about-photo" src="sobre.webp" alt="Foto do Studio Paula Nóbrega" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section id="unidades" class="section">
+      <div class="container">
+        <h2 class="center">Nossas Unidades</h2>
+        <div class="units-list" id="units-list" aria-live="polite">
+          <article class="unit-card" data-unit-card="0">
+            <div class="unit-main">
+              <div class="unit-photo-wrap">
+                <img class="unit-photo" src="jardim-botanico.webp" alt="Foto da unidade Jardim Botânico" loading="lazy" decoding="async">
+                <span class="unit-photo-overlay">Ver fotos</span>
+              </div>
+              <div class="unit-info">
+                <div class="unit-title-row">
+                  <h3>Jardim Botânico</h3>
+                  <a class="btn btn-secondary btn-ver-fotos" href="#" data-unit="0" target="_blank" rel="noopener noreferrer">Ver fotos</a>
+                </div>
+                <p class="unit-address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Centro Comercial, Condomínio Solar de Brasília Bloco A Sala 222 - Jardim Botânico, Brasília - DF, 71680-349</span></p>
+              </div>
+              <div class="unit-actions">
+                <div class="grade-buttons" role="group" aria-label="Grades de horários">
+                  <button type="button" class="grade-btn" data-unit="0" data-grade="infantil" aria-expanded="false" aria-controls="panel-0">Grade infantil</button>
+                  <button type="button" class="grade-btn" data-unit="0" data-grade="adulto/juvenil" aria-expanded="false" aria-controls="panel-0">Grade adulto/juvenil</button>
+                </div>
+                <a class="btn btn-secondary btn-map" href="https://share.google/1sIcNI04rCR7BJb5z" target="_blank" rel="noopener noreferrer" aria-label="Abrir Jardim Botânico no Maps">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Abrir no Maps
+                </a>
+              </div>
+            </div>
+            <div class="grade-panel" id="panel-0" data-panel-for="0">
+              <div class="grade-inner" id="panel-inner-0"></div>
+            </div>
+          </article>
+
+          <article class="unit-card" data-unit-card="1">
+            <div class="unit-main">
+              <img class="unit-photo" src="https://placehold.co/640x480/e8ddd5/2E1446?text=Centro+de+Dan%C3%A7a" alt="Foto da unidade Centro de Dança" loading="lazy" decoding="async">
+              <div class="unit-info">
+                <h3>Centro de Dança</h3>
+                <p class="unit-address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>St. de Autarquias Norte Q 1 - Plano Piloto, Brasília - DF, 70070-200</span></p>
+              </div>
+              <div class="unit-actions">
+                <div class="grade-buttons" role="group" aria-label="Grades de horários">
+                  <button type="button" class="grade-btn" data-unit="1" data-grade="infantil" aria-expanded="false" aria-controls="panel-1">Grade infantil</button>
+                  <button type="button" class="grade-btn" data-unit="1" data-grade="adulto/juvenil" aria-expanded="false" aria-controls="panel-1">Grade adulto/juvenil</button>
+                </div>
+                <a class="btn btn-secondary btn-map" href="https://maps.app.goo.gl/qiysGLntbyqLfvXo7" target="_blank" rel="noopener noreferrer" aria-label="Abrir Centro de Dança no Maps">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Abrir no Maps
+                </a>
+              </div>
+            </div>
+            <div class="grade-panel" id="panel-1" data-panel-for="1">
+              <div class="grade-inner" id="panel-inner-1"></div>
+            </div>
+          </article>
+
+          <article class="unit-card" data-unit-card="2">
+            <div class="unit-main">
+              <img class="unit-photo" src="https://placehold.co/640x480/e8ddd5/2E1446?text=Am%C3%A9rica+Office+Tower" alt="Foto da unidade América Office Tower" loading="lazy" decoding="async">
+              <div class="unit-info">
+                <h3>América Office Tower</h3>
+                <p class="unit-address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>SCN Q 1 Salas 414/415 - Asa Norte, Brasília - DF, 70711-905</span></p>
+              </div>
+              <div class="unit-actions">
+                <div class="grade-buttons" role="group" aria-label="Grades de horários">
+                  <button type="button" class="grade-btn" data-unit="2" data-grade="adulto" aria-expanded="false" aria-controls="panel-2">Grade adulto</button>
+                </div>
+                <a class="btn btn-secondary btn-map" href="https://maps.app.goo.gl/AfrH6hwksSLvZVxi7" target="_blank" rel="noopener noreferrer" aria-label="Abrir América Office Tower no Maps">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Abrir no Maps
+                </a>
+              </div>
+            </div>
+            <div class="grade-panel" id="panel-2" data-panel-for="2">
+              <div class="grade-inner" id="panel-inner-2"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section section-alt">
+      <div class="container">
+        <h2>Contato</h2>
+        <div class="grid-2" style="margin-top:1.25rem;">
+          <div class="card">
+            <div class="contact-list">
+              <div>
+                <strong>WhatsApp do studio</strong>
+                <span>+55 61 9931-3330</span>
+              </div>
+              <div>
+                <strong>Aulas no Centro de Dança</strong>
+                <span>Fale diretamente pelo WhatsApp das aulas</span>
+              </div>
+              <div>
+                <strong>Redes sociais</strong>
+                <span>Acompanhe novidades, bastidores e informações.</span>
+              </div>
+            </div>
+            <div class="social-links">
+              <a class="btn btn-primary" href="https://wa.me/556199313330?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20no%20Studio%20Paula%20N%C3%B3brega." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp do Studio Paula Nóbrega">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"></path></svg>
+                WhatsApp do studio
+              </a>
+              <a class="btn btn-secondary" href="https://wa.me/5561996981976?text=Ol%C3%A1!%20Gostaria%20de%20saber%20sobre%20as%20aulas%20do%20Centro%20de%20Dan%C3%A7a." target="_blank" rel="noopener noreferrer">Aulas no Centro de Dança</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.1rem;">Siga o studio</h3>
+            <p>Veja conteúdos, turmas e novidades nas nossas redes.</p>
+            <div class="social-links">
+              <a class="btn btn-secondary" href="https://www.instagram.com/studiopaulanobrega" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Studio Paula Nóbrega">Instagram</a>
+              <a class="btn btn-secondary" href="https://www.facebook.com/profile.php?id=61565109530136&mibextid=LQQJ4d" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Studio Paula Nóbrega">Facebook</a>
+            </div>
+            <p class="muted" style="margin-top:1rem;font-size:0.92rem;">Para informações e matrículas, o atendimento é feito pelo WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Studio Paula Nóbrega — Brasília, DF.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       HORÁRIOS — carregados de uma planilha publicada do Google Sheets (CSV).
+       Para trocar a planilha, substitua apenas o ID dentro da CSV_URL abaixo.
+       A planilha precisa estar compartilhada como "qualquer pessoa com o link".
+       Colunas esperadas: unidade, publico, dias, periodo, inicio, fim,
+       aula, faixa_etaria, regra_idade, ativo.
+       ========================================================================= */
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/1Dx4enoEd5-Bbqu12boGUIP8tEcnRzoSnFoQTMuTfBp4/gviz/tq?tqx=out:csv";
+    const MSG_INDISPONIVEL = "Horários indisponíveis no momento. Fale com a unidade pelo WhatsApp.";
+
+    let dadosAulas = [];
+    let estadoPlanilha = "carregando"; // carregando | pronta | vazia | erro
+
+    /* Lê o CSV respeitando aspas, vírgulas e quebras de linha dentro de campos */
+    function csvParaLinhas(texto) {
+      const linhas = [];
+      let linha = [], campo = "", dentroDeAspas = false;
+      const s = String(texto || "").replace(/^\uFEFF/, "");
+      for (let i = 0; i < s.length; i++) {
+        const c = s[i];
+        if (dentroDeAspas) {
+          if (c === '"') {
+            if (s[i + 1] === '"') { campo += '"'; i++; }
+            else dentroDeAspas = false;
+          } else {
+            campo += c;
+          }
+        } else if (c === '"') {
+          dentroDeAspas = true;
+        } else if (c === ",") {
+          linha.push(campo); campo = "";
+        } else if (c === "\n") {
+          linha.push(campo); campo = "";
+          linhas.push(linha); linha = [];
+        } else if (c !== "\r") {
+          campo += c;
+        }
+      }
+      if (campo !== "" || linha.length) { linha.push(campo); linhas.push(linha); }
+      return linhas;
+    }
+
+    function semAcento(v) {
+      return String(v == null ? "" : v).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    function chave(v) {
+      return semAcento(v).trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function publicoDaPlanilha(v) {
+      const k = chave(v);
+      if (!k) return "";
+      if (k.indexOf("infantil") !== -1) return "infantil";
+      if (k.indexOf("adulto") !== -1 || k.indexOf("juvenil") !== -1) return "juvenil_adulto";
+      return "";
+    }
+    function publicoDaGrade(publicoUI) {
+      return chave(publicoUI).indexOf("infantil") !== -1 ? "infantil" : "juvenil_adulto";
+    }
+
+    function minutosDeHora(v) {
+      const m = /^(\d{1,2})[:hH](\d{2})$/.exec(String(v || "").trim());
+      if (!m) return null;
+      const h = Number(m[1]), min = Number(m[2]);
+      if (h > 23 || min > 59) return null;
+      return h * 60 + min;
+    }
+    function horaFormatada(min) {
+      return String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0");
+    }
+    function periodoDoInicio(min) {
+      if (min < 12 * 60) return "Manhã";
+      if (min < 18 * 60) return "Tarde";
+      return "Noite";
+    }
+    function periodoValido(v, inicioMin) {
+      const k = chave(v);
+      if (k.indexOf("manha") !== -1) return "Manhã";
+      if (k.indexOf("tarde") !== -1) return "Tarde";
+      if (k.indexOf("noite") !== -1) return "Noite";
+      return periodoDoInicio(inicioMin);
+    }
+
+    /* Semana: 0 = segunda ... 6 = domingo */
+    const DIAS_SEMANA = [
+      { curto: "Seg", longo: "Segunda-feira", chaves: ["segunda", "seg"] },
+      { curto: "Ter", longo: "Terça-feira", chaves: ["terca", "ter"] },
+      { curto: "Qua", longo: "Quarta-feira", chaves: ["quarta", "qua"] },
+      { curto: "Qui", longo: "Quinta-feira", chaves: ["quinta", "qui"] },
+      { curto: "Sex", longo: "Sexta-feira", chaves: ["sexta", "sex"] },
+      { curto: "Sáb", longo: "Sábado", chaves: ["sabado", "sab"] },
+      { curto: "Dom", longo: "Domingo", chaves: ["domingo", "dom"] }
+    ];
+
+    /* Lê o texto livre de "dias" e devolve os índices dos dias da semana.
+       Aceita "Terça e quinta", "Seg, Qua e Sex", "segunda a sexta", etc. */
+    function diasDaTurma(dias) {
+      const k = chave(dias);
+      if (!k) return [];
+      const achados = [];
+      DIAS_SEMANA.forEach((d, i) => {
+        const bate = d.chaves.some(c => new RegExp("(^|[^a-z])" + c + "($|[^a-z])").test(k));
+        if (bate) achados.push(i);
+      });
+      // Formato numérico ("3ª e 5ª")
+      const ordinais = /(^|[\s,;])([1-7])\s*[ªa](?=$|[\s,;])/g;
+      let m;
+      while ((m = ordinais.exec(k)) !== null) {
+        const i = Number(m[2]) - 1;
+        if (achados.indexOf(i) === -1) achados.push(i);
+      }
+      // Intervalo por extenso ("segunda a sexta")
+      if (achados.length >= 2 && /(^|\s)a(\s|$)/.test(k)) {
+        const ini = Math.min.apply(null, achados);
+        const fim = Math.max.apply(null, achados);
+        for (let i = ini; i <= fim; i++) if (achados.indexOf(i) === -1) achados.push(i);
+      }
+      return Array.from(new Set(achados)).sort((a, b) => a - b);
+    }
+
+    function linhasParaAulas(linhas) {
+      if (!linhas || !linhas.length) return [];
+      const cabecalho = linhas[0].map(chave);
+      const obrigatorias = ["unidade", "publico", "dias", "inicio", "fim", "aula"];
+      const ausentes = obrigatorias.filter(c => cabecalho.indexOf(c) === -1);
+      if (ausentes.length) {
+        console.warn("Planilha de horários: coluna(s) obrigatória(s) ausente(s): " + ausentes.join(", ") + ".");
+        return [];
+      }
+      const col = {};
+      cabecalho.forEach((c, i) => { if (!(c in col)) col[c] = i; });
+
+      const aulas = [];
+      linhas.slice(1).forEach((linha, i) => {
+        if (!linha.some(c => String(c).trim() !== "")) return; // ignora linha vazia
+        const numero = i + 2; // +1 do cabeçalho, +1 porque a planilha começa em 1
+        const ler = c => (col[c] === undefined ? "" : String(linha[col[c]] == null ? "" : linha[col[c]]).trim());
+
+        if (chave(ler("ativo")) !== "sim") return; // só linhas ativas
+
+        const inicioMin = minutosDeHora(ler("inicio"));
+        const fimMin = minutosDeHora(ler("fim"));
+        const registro = {
+          unidade: ler("unidade"),
+          publico: publicoDaPlanilha(ler("publico")),
+          dias: ler("dias"),
+          aula: ler("aula"),
+          faixaEtaria: ler("faixa_etaria"),
+          regraIdade: ler("regra_idade"),
+          inicioMin: inicioMin,
+          fimMin: fimMin,
+          periodo: periodoValido(ler("periodo"), inicioMin === null ? 0 : inicioMin),
+          inicio: inicioMin === null ? "" : horaFormatada(inicioMin),
+          fim: fimMin === null ? "" : horaFormatada(fimMin)
+        };
+
+        const faltando = [];
+        if (!registro.unidade) faltando.push("unidade");
+        if (!registro.publico) faltando.push("publico");
+        if (!registro.dias) faltando.push("dias");
+        if (!registro.aula) faltando.push("aula");
+        if (inicioMin === null) faltando.push("inicio");
+        if (fimMin === null) faltando.push("fim");
+        if (faltando.length) {
+          console.warn("Planilha de horários: linha " + numero + " ignorada (campo(s) vazio(s) ou inválido(s): " + faltando.join(", ") + ").");
+          return;
+        }
+        if (!registro.faixaEtaria) {
+          console.warn("Planilha de horários: linha " + numero + " sem faixa_etaria (será exibido \"Faixa etária a confirmar\").");
+        }
+
+        aulas.push(registro);
+      });
+      return aulas;
+    }
+
+    async function carregarAulas() {
+      try {
+        const resposta = await fetch(CSV_URL, { cache: "no-store" });
+        if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+        const texto = await resposta.text();
+        dadosAulas = linhasParaAulas(csvParaLinhas(texto));
+        estadoPlanilha = dadosAulas.length ? "pronta" : "vazia";
+        if (estadoPlanilha === "vazia") {
+          console.warn("Planilha de horários: nenhuma aula ativa encontrada.");
+        }
+      } catch (erro) {
+        console.warn("Planilha de horários: não foi possível carregar.", erro);
+        dadosAulas = [];
+        estadoPlanilha = "erro";
+      }
+    }
+
+    const unidadesInfo = [
+      {
+        nome: "Jardim Botânico",
+        planilha: "Jardim Botânico",
+        endereco: "Centro Comercial, Condomínio Solar de Brasília Bloco A Sala 222 - Jardim Botânico, Brasília - DF, 71680-349",
+        foto: "jardim-botanico.webp",
+        maps: "https://maps.app.goo.gl/LiNdKLqVFKavxjKb7",
+        whatsapp: "5561996981976",
+        grades: ["infantil", "adulto/juvenil"]
+      },
+      {
+        nome: "Centro de Dança",
+        planilha: "Centro de Dança DF",
+        endereco: "St. de Autarquias Norte Q 1 - Plano Piloto, Brasília - DF, 70070-200",
+        foto: "https://placehold.co/640x480/e8ddd5/2E1446?text=Centro+de+Dan%C3%A7a",
+        maps: "https://maps.app.goo.gl/qiysGLntbyqLfvXo7",
+        whatsapp: "5561996981976",
+        grades: ["infantil", "adulto/juvenil"]
+      },
+      {
+        nome: "América Office Tower",
+        planilha: "América Office Tower",
+        endereco: "SCN Q 1 Salas 414/415 - Asa Norte, Brasília - DF, 70711-905",
+        foto: "https://placehold.co/640x480/e8ddd5/2E1446?text=Am%C3%A9rica+Office+Tower",
+        maps: "https://maps.app.goo.gl/AfrH6hwksSLvZVxi7",
+        whatsapp: "556199313330",
+        grades: ["adulto"]
+      }
+    ];
+
+    function gradeLabel(tipo) {
+      if (tipo === "infantil") return "Grade infantil";
+      if (tipo === "adulto/juvenil") return "Grade adulto/juvenil";
+      return "Grade adulto";
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    function mesmaUnidade(a, b) {
+      const na = chave(a), nb = chave(b);
+      if (!na || !nb) return false;
+      if (na === nb) return true;
+      // tolera diferenças como "Centro de Dança" x "Centro de Dança DF"
+      return na.length >= 4 && nb.length >= 4 && (na.indexOf(nb) === 0 || nb.indexOf(na) === 0);
+    }
+
+    /* Bloco de uma turma dentro da célula (desktop) */
+    function blocoAula(it) {
+      const cor = it.publico === "infantil" ? "infantil" : "adulto";
+      return `<span class="aula ${cor}">
+        <span class="aula-time">${escapeHtml(it.inicio + "–" + it.fim)}</span>
+        <span class="aula-name">${escapeHtml(it.aula)}</span>
+        ${it.faixaEtaria ? `<span class="aula-age">${escapeHtml(it.faixaEtaria)}</span>` : ""}
+        ${it.regraIdade ? `<span class="aula-rule">${escapeHtml(it.regraIdade)}</span>` : ""}
+      </span>`;
+    }
+
+    function buildGradeContent(unidade, publicoUI, unitIdx) {
+      if (estadoPlanilha === "carregando") {
+        return '<div class="skeleton-block"><div class="skeleton-line"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>';
+      }
+      if (estadoPlanilha === "vazia") {
+        return '<p class="muted">Nenhuma turma cadastrada no momento. Fale com a unidade pelo WhatsApp.</p>';
+      }
+      if (estadoPlanilha !== "pronta") {
+        return '<p class="muted">' + MSG_INDISPONIVEL + '</p>';
+      }
+
+      const publico = publicoDaGrade(publicoUI);
+      const nomes = [unidade.nome, unidade.planilha].filter(Boolean);
+      const items = dadosAulas.filter(d =>
+        d.publico === publico && nomes.some(n => mesmaUnidade(d.unidade, n))
+      );
+
+      if (!items.length) {
+        return '<p class="muted">Horários em atualização. Entre em contato pelo WhatsApp para mais informações.</p>';
+      }
+
+      // Agrupa por "dias" original (ex.: "Terça e quinta")
+      const grupos = new Map();
+      items.forEach(it => {
+        if (!grupos.has(it.dias)) grupos.set(it.dias, []);
+        grupos.get(it.dias).push(it);
+      });
+      const gruposOrdenados = Array.from(grupos.entries()).map(([dias, lista]) => {
+        const diasIdx = diasDaTurma(dias);
+        const primeiroDia = diasIdx.length ? Math.min.apply(null, diasIdx) : 99;
+        const isSingle = diasIdx.length <= 1;
+        return { dias, lista: lista.slice().sort((a, b) => a.inicioMin - b.inicioMin), primeiroDia, isSingle };
+      }).sort((a, b) => {
+        if (a.primeiroDia !== b.primeiroDia) return a.primeiroDia - b.primeiroDia;
+        // singles before doubles
+        if (a.isSingle !== b.isSingle) return a.isSingle ? -1 : 1;
+        return 0;
+      });
+
+      const disclaimer = publico === "infantil"
+        ? '<p class="grade-disclaimer"><strong>Atenção:</strong> as idades indicadas referem-se à idade que a criança deve completar até o dia <strong>31 de março</strong> do ano letivo. Em caso de dúvida, confirme com a unidade.</p>'
+        : '';
+
+      let html = disclaimer + '<div class="grade-blocks">';
+      gruposOrdenados.forEach((g, idx) => {
+        const tabClass = 'peach';
+        const isSingle = g.lista.length === 1;
+        let isPaired = false;
+        if (isSingle) {
+          const i = gruposOrdenados.indexOf(g);
+          const prev = gruposOrdenados[i - 1];
+          const next = gruposOrdenados[i + 1];
+          if ((prev && prev.lista.length === 1) || (next && next.lista.length === 1)) isPaired = true;
+        }
+        const cls = isSingle ? (isPaired ? 'is-paired' : 'is-full') : 'is-full';
+        html += '<div class="grade-block ' + cls + '">';
+        html += '<div class="grade-block-tab ' + tabClass + '" data-full="' + escapeHtml(g.dias) + '">' + escapeHtml(g.dias) + '</div>';
+        html += '<div class="grade-block-card">';
+        g.lista.forEach(it => {
+          html += '<div class="grade-cell">';
+          html += '<div class="grade-cell-name">' + escapeHtml(it.aula) + '</div>';
+          html += '<div class="grade-cell-time">' + escapeHtml(it.inicio + " – " + it.fim) + '</div>';
+          if (it.faixaEtaria) html += '<span class="grade-cell-pill">' + escapeHtml(it.faixaEtaria) + '</span>';
+          html += '</div>';
+        });
+        html += '</div></div>';
+      });
+      html += '</div>';
+
+
+      // Aviso único (não repetido por linha) quando alguma turma não tem faixa etária
+      if (items.some(it => !it.faixaEtaria)) {
+        html += '<p class="grade-note">Faixa etária: confirme com a unidade.</p>';
+      }
+
+      const whatsapp = unidade.whatsapp || "556199313330";
+      const msg = encodeURIComponent(`Olá! Gostaria de informações sobre a ${gradeLabel(publicoUI)} na unidade ${unidade.nome}.`);
+      html += `
+        <div style="margin-top:1rem;">
+          <a class="btn btn-whats" href="https://wa.me/${whatsapp}?text=${msg}" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"></path></svg>
+        Fale com o professor
+      </a>
+    </div>`;
+      return html;
+    }
+    function renderUnits() {
+      const container = document.getElementById('units-list');
+      container.innerHTML = unidadesInfo.map((u, idx) => {
+        const gradeBtns = u.grades.map(g => (
+          `<button type="button" class="grade-btn" data-unit="${idx}" data-grade="${g}" aria-expanded="false" aria-controls="panel-${idx}">${gradeLabel(g)}</button>`
+        )).join('');
+        return `
+          <article class="unit-card" data-unit-card="${idx}">
+            <div class="unit-main">
+              <div class="unit-photo-wrap">
+                <img class="unit-photo" src="${escapeHtml(u.foto)}" alt="Foto da unidade ${escapeHtml(u.nome)}" loading="lazy" decoding="async">
+                <span class="unit-photo-overlay">Ver fotos</span>
+              </div>
+              <div class="unit-info">
+                <div class="unit-title-row">
+                  <h3>${escapeHtml(u.nome)}</h3>
+                  <a class="btn btn-secondary btn-ver-fotos" href="#" data-unit="${idx}" target="_blank" rel="noopener noreferrer">Ver fotos</a>
+                </div>
+                <p class="unit-address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>${escapeHtml(u.endereco)}</span></p>
+              </div>
+              <div class="unit-actions">
+                <div class="grade-buttons" role="group" aria-label="Grades de horários">${gradeBtns}</div>
+                <a class="btn btn-secondary btn-map" href="${escapeHtml(u.maps)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(u.nome)} no Maps">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Abrir no Maps
+                </a>
+              </div>
+            </div>
+            <div class="grade-panel" id="panel-${idx}" data-panel-for="${idx}">
+              <div class="grade-inner" id="panel-inner-${idx}"></div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    /* Reduz a fonte do endereço (de 16px até 11px) apenas se ele não couber
+       na caixa de altura fixa. Assim o endereço nunca altera o card. */
+    function fitUnitAddresses() {
+      document.querySelectorAll('.unit-address').forEach(el => {
+        const span = el.querySelector('span');
+        if (!span) return;
+        el.style.removeProperty('font-size');
+        const max = el.clientHeight;
+        if (!max) return;
+        let size = parseFloat(getComputedStyle(el).fontSize);
+        while (span.getBoundingClientRect().height > max + 0.5 && size > 11) {
+          size = Math.round((size - 0.25) * 100) / 100;
+          el.style.fontSize = size + 'px';
+        }
+      });
+    }
+
+    function prefersReducedMotion() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function clearPanelHandlers(panel) {
+      if (panel._heightHandler) {
+        panel.removeEventListener('transitionend', panel._heightHandler);
+        panel._heightHandler = null;
+      }
+    }
+
+    function openPanel(panel, inner) {
+      clearPanelHandlers(panel);
+      panel.classList.add('open');
+      if (prefersReducedMotion()) {
+        panel.style.height = 'auto';
+        return;
+      }
+      panel.style.height = '0px';
+      panel.offsetHeight;
+      panel.style.height = panel.scrollHeight + 'px';
+      const onEnd = (e) => {
+        if (e.propertyName !== 'height') return;
+        if (panel.classList.contains('open')) panel.style.height = 'auto';
+        panel.removeEventListener('transitionend', onEnd);
+        panel._heightHandler = null;
+      };
+      panel._heightHandler = onEnd;
+      panel.addEventListener('transitionend', onEnd);
+    }
+
+    function closePanel(panel) {
+      if (!panel.classList.contains('open')) return;
+      clearPanelHandlers(panel);
+      if (prefersReducedMotion()) {
+        panel.style.height = '0px';
+        panel.classList.remove('open');
+        return;
+      }
+      panel.style.height = panel.scrollHeight + 'px';
+      panel.classList.remove('open');
+      panel.offsetHeight;
+      panel.style.height = '0px';
+      const onEnd = (e) => {
+        if (e.propertyName !== 'height') return;
+        if (!panel.classList.contains('open')) panel.style.height = '0px';
+        panel.removeEventListener('transitionend', onEnd);
+        panel._heightHandler = null;
+      };
+      panel._heightHandler = onEnd;
+      panel.addEventListener('transitionend', onEnd);
+      setTimeout(() => {
+        if (!panel.classList.contains('open')) {
+          panel.style.height = '0px';
+          clearPanelHandlers(panel);
+        }
+      }, 450);
+    }
+
+    let active = { unit: null, grade: null };
+
+    function updateButtons() {
+      document.querySelectorAll('.grade-btn').forEach(btn => {
+        const u = Number(btn.dataset.unit);
+        const g = btn.dataset.grade;
+        const isActive = active.unit === u && active.grade === g;
+        const unitHasActive = active.unit === u && active.grade !== null;
+        btn.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        btn.classList.toggle('is-dimmed', unitHasActive && !isActive);
+      });
+    }
+
+    /* Ajusta as quinas do card conforme a largura da aba (tab) */
+    function ajustarQuinasBloco(block) {
+      const tab = block.querySelector('.grade-block-tab');
+      const card = block.querySelector('.grade-block-card');
+      if (!tab || !card) return;
+      const tabW = tab.getBoundingClientRect().width;
+      const cardW = card.getBoundingClientRect().width;
+      const r = 16;
+      if (cardW - tabW < r) {
+        card.style.borderTopRightRadius = '0px';
+        tab.style.borderTopRightRadius = r + 'px';
+      } else {
+        card.style.borderTopRightRadius = r + 'px';
+        tab.style.borderTopRightRadius = r + 'px';
+      }
+    }
+    function ajustarQuinasHorarios() {
+      document.querySelectorAll('.grade-block').forEach(ajustarQuinasBloco);
+    }
+    const roQuinas = (typeof ResizeObserver !== 'undefined') ? new ResizeObserver(entries => {
+      entries.forEach(e => {
+        const block = (e.target && e.target.closest) ? e.target.closest('.grade-block') : null;
+        if (block) ajustarQuinasBloco(block);
+      });
+    }) : null;
+    function observarBlocosHorarios() {
+      if (!roQuinas) return;
+      document.querySelectorAll('.grade-block').forEach(block => {
+        const tab = block.querySelector('.grade-block-tab');
+        const card = block.querySelector('.grade-block-card');
+        if (tab) roQuinas.observe(tab);
+        if (card) roQuinas.observe(card);
+      });
+    }
+
+    const ABREV_DIAS = {
+      "segunda": "seg.", "seg": "seg.",
+      "terca": "ter.", "ter": "ter.",
+      "quarta": "qua.", "qua": "qua.",
+      "quinta": "qui.", "qui": "qui.",
+      "sexta": "sex.", "sex": "sex.",
+      "sabado": "sab.", "sab": "sab.",
+      "domingo": "dom.", "dom": "dom."
+    };
+    function abreviarDias(dias) {
+      const abrev = String(dias || "").split(/\s+/).map(w => {
+        const k = chave(w);
+        return (k in ABREV_DIAS) ? ABREV_DIAS[k] : w;
+      }).join(" ");
+      // primeira letra maiúscula
+      return abrev.charAt(0).toUpperCase() + abrev.slice(1);
+    }
+    function ajustarHorarios() {
+      document.querySelectorAll('.grade-cell-time').forEach(el => {
+        // restaura tamanho base
+        el.style.fontSize = '';
+        const minSize = 0.8; // rem
+        const baseSize = 1.25; // rem
+        let size = baseSize;
+        // reduz até caber ou atingir o mínimo
+        while (size > minSize && el.scrollWidth > el.clientWidth + 1) {
+          size = Math.round((size - 0.05) * 100) / 100;
+          el.style.fontSize = size + 'rem';
+          // força reflow
+          void el.offsetWidth;
+        }
+      });
+    }
+    function ajustarAbas() {
+      document.querySelectorAll('.grade-block-tab').forEach(tab => {
+        const full = tab.getAttribute('data-full') || tab.textContent;
+        if (!tab.getAttribute('data-full')) tab.setAttribute('data-full', full);
+        // mede se o texto completo ocuparia mais de uma linha
+        tab.style.whiteSpace = 'normal';
+        tab.textContent = 'X';  // texto curto = uma linha (referência de altura)
+        void tab.offsetWidth;
+        const singleLineHeight = tab.scrollHeight;
+        tab.textContent = full;
+        void tab.offsetWidth;
+        const wouldWrap = tab.scrollHeight > singleLineHeight + 2;
+        // restaura nowrap
+        tab.style.whiteSpace = '';
+        if (wouldWrap) {
+          tab.textContent = abreviarDias(full);
+        } else {
+          tab.textContent = full;
+        }
+      });
+    }
+
+    function renderPanel(unitIdx, grade) {
+      const unit = unidadesInfo[unitIdx];
+      const inner = document.getElementById(`panel-inner-${unitIdx}`);
+      inner.innerHTML = `
+        ${buildGradeContent(unit, grade, unitIdx)}
+      `;
+      requestAnimationFrame(() => { ajustarAbas(); ajustarHorarios(); });
+      observarBlocosHorarios();
+      ajustarQuinasHorarios();
+    }
+
+    /* Se a planilha terminar de carregar com um painel aberto, atualiza só ele */
+    function atualizarPainelAberto() {
+      if (active.unit === null || active.grade === null) return;
+      renderPanel(active.unit, active.grade);
+      const panel = document.getElementById(`panel-${active.unit}`);
+      if (panel.classList.contains('open')) panel.style.height = 'auto';
+    }
+
+    function handleGradeClick(unitIdx, grade) {
+      const panel = document.getElementById(`panel-${unitIdx}`);
+      const inner = document.getElementById(`panel-inner-${unitIdx}`);
+
+      if (active.unit === unitIdx && active.grade === grade) {
+        active = { unit: null, grade: null };
+        closePanel(panel);
+        updateButtons();
+        return;
+      }
+
+      if (active.unit !== null && active.unit !== unitIdx) {
+        const prevPanel = document.getElementById(`panel-${active.unit}`);
+        closePanel(prevPanel);
+      }
+
+      if (panel.classList.contains('open')) {
+        panel.style.height = panel.scrollHeight + 'px';
+      }
+      renderPanel(unitIdx, grade);
+      active = { unit: unitIdx, grade: grade };
+
+      if (panel.classList.contains('open')) {
+        if (prefersReducedMotion()) {
+          panel.style.height = 'auto';
+        } else {
+          clearPanelHandlers(panel);
+          panel.offsetHeight;
+          panel.style.height = panel.scrollHeight + 'px';
+          const onEnd = (e) => {
+            if (e.propertyName !== 'height') return;
+            if (active.unit === unitIdx && panel.classList.contains('open')) panel.style.height = 'auto';
+            panel.removeEventListener('transitionend', onEnd);
+            panel._heightHandler = null;
+          };
+          panel._heightHandler = onEnd;
+          panel.addEventListener('transitionend', onEnd);
+        }
+      } else {
+        openPanel(panel, inner);
+      }
+      updateButtons();
+    }
+
+
+    /* =========================================================================
+       GALERIA DE FOTOS — lightbox por unidade
+       ========================================================================= */
+    const fotosUnidades = {
+      "Jardim Botânico": ["jardim-botanico.webp", "https://placehold.co/900x600/e8ddd5/2E1446?text=Jardim+Bot%C3%A2nico+2", "https://placehold.co/900x600/e8ddd5/2E1446?text=Jardim+Bot%C3%A2nico+3"],
+      "Centro de Dança": ["https://placehold.co/900x600/e8ddd5/2E1446?text=Centro+de+Dan%C3%A7a", "https://placehold.co/900x600/e8ddd5/2E1446?text=Centro+de+Dan%C3%A7a+2", "https://placehold.co/900x600/e8ddd5/2E1446?text=Centro+de+Dan%C3%A7a+3"],
+      "América Office Tower": ["https://placehold.co/900x600/e8ddd5/2E1446?text=Am%C3%A9rica+Office+Tower", "https://placehold.co/900x600/e8ddd5/2E1446?text=Am%C3%A9rica+Office+Tower+2"]
+    };
+    let galeriaAtual = { fotos: [], idx: 0 };
+    function abrirGaleria(unidadeNome) {
+      const fotos = fotosUnidades[unidadeNome] || [];
+      if (!fotos.length) return;
+      galeriaAtual = { fotos: fotos.slice(), idx: 0 };
+      const modal = document.getElementById('galeria-modal');
+      if (!modal) return;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      mostrarFotoGaleria();
+      document.body.style.overflow = 'hidden';
+    }
+    function fecharGaleria() {
+      const modal = document.getElementById('galeria-modal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    function mostrarFotoGaleria() {
+      const img = document.querySelector('.galeria-img');
+      const counter = document.querySelector('.galeria-counter');
+      const prev = document.querySelector('.galeria-nav.prev');
+      const next = document.querySelector('.galeria-nav.next');
+      const { fotos, idx } = galeriaAtual;
+      if (!img || !fotos.length) return;
+      img.src = fotos[idx];
+      if (counter) counter.textContent = (idx + 1) + ' / ' + fotos.length;
+      const multi = fotos.length > 1;
+      if (prev) prev.style.visibility = multi ? 'visible' : 'hidden';
+      if (next) next.style.visibility = multi ? 'visible' : 'hidden';
+    }
+    function navGaleria(delta) {
+      const { fotos, idx } = galeriaAtual;
+      if (!fotos.length) return;
+      galeriaAtual.idx = (idx + delta + fotos.length) % fotos.length;
+      mostrarFotoGaleria();
+    }
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-ver-fotos');
+      if (btn) {
+        e.preventDefault();
+        const idx = Number(btn.dataset.unit);
+        const nome = (typeof unidadesInfo !== 'undefined' && unidadesInfo[idx]) ? unidadesInfo[idx].nome : null;
+        if (nome) abrirGaleria(nome);
+        return;
+      }
+      const modal = document.getElementById('galeria-modal');
+      if (!modal || !modal.classList.contains('open')) return;
+      if (e.target === modal) { fecharGaleria(); return; }
+      if (e.target.closest('.galeria-close')) { fecharGaleria(); return; }
+      if (e.target.closest('.galeria-nav.prev')) { navGaleria(-1); return; }
+      if (e.target.closest('.galeria-nav.next')) { navGaleria(1); return; }
+    });
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('galeria-modal');
+      if (!modal || !modal.classList.contains('open')) return;
+      if (e.key === 'Escape') { fecharGaleria(); }
+      else if (e.key === 'ArrowLeft') { navGaleria(-1); }
+      else if (e.key === 'ArrowRight') { navGaleria(1); }
+    });
+
+    (function init() {
+      const root = document.documentElement;
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobilePanel = document.getElementById('mobile-panel');
+
+      function setMenu(open) {
+        mobilePanel.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        menuToggle.querySelector('span').textContent = open ? '\u2715' : '\u2630';
+      }
+      menuToggle.addEventListener('click', () => setMenu(!mobilePanel.classList.contains('open')));
+      mobilePanel.querySelectorAll('[data-close-menu]').forEach(link => link.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+      const header = document.querySelector('.site-header');
+      let lastScrollY = window.scrollY;
+      let ticking = false;
+      function updateHeader() {
+        const y = window.scrollY;
+        const hero = document.querySelector('.hero');
+        const heroBottom = hero ? hero.offsetTop + hero.offsetHeight : 0;
+        if (y < heroBottom - 80) {
+          header.classList.add('over-hero');
+        } else {
+          header.classList.remove('over-hero');
+        }
+        if (y > 80 && y > lastScrollY) {
+          header.classList.add('header-hidden');
+        } else {
+          header.classList.remove('header-hidden');
+        }
+        if (y > 40) {
+          header.classList.add('header-scrolled');
+        } else {
+          header.classList.remove('header-scrolled');
+        }
+        lastScrollY = y;
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(updateHeader);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateHeader();
+
+      renderUnits();
+      fitUnitAddresses();
+      carregarAulas().then(atualizarPainelAberto);
+      document.getElementById('units-list').addEventListener('click', (e) => {
+        const photo = e.target.closest('.unit-photo');
+        if (photo) {
+          const card = photo.closest('[data-unit-card]');
+          const idx = Number(card?.dataset.unitCard);
+          const nome = (typeof unidadesInfo !== 'undefined' && unidadesInfo[idx]) ? unidadesInfo[idx].nome : null;
+          if (nome) abrirGaleria(nome);
+          return;
+        }
+        const btn = e.target.closest('.grade-btn');
+        if (!btn) return;
+        handleGradeClick(Number(btn.dataset.unit), btn.dataset.grade);
+      });
+      window.addEventListener('resize', () => {
+        fitUnitAddresses();
+        ajustarQuinasHorarios();
+        ajustarAbas();
+        ajustarHorarios();
+        if (active.unit !== null) {
+          const panel = document.getElementById(`panel-${active.unit}`);
+          if (panel.classList.contains('open') && !prefersReducedMotion()) {
+            panel.style.height = 'auto';
+          }
+        }
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+  <div id="galeria-modal" class="galeria-modal" aria-hidden="true" role="dialog" aria-label="Galeria de fotos">
+    <div class="galeria-content">
+      <button type="button" class="galeria-close" aria-label="Fechar galeria">&times;</button>
+      <button type="button" class="galeria-nav prev" aria-label="Foto anterior">&#8249;</button>
+      <img class="galeria-img" src="" alt="Foto da unidade" loading="lazy" decoding="async">
+      <button type="button" class="galeria-nav next" aria-label="Próxima foto">&#8250;</button>
+      <span class="galeria-counter"></span>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "21st": {
+      "type": "remote",
+      "url": "https://21st.dev/api/mcp",
+      "headers": {
+        "x-api-key": "21st_sk_fd5bb4762b491fb030874d046803a69b83b7719eadade9ec76bb5ff74ef389fe"
+      },
+      "enabled": true
+    }
+  }
+}
