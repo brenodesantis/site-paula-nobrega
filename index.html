@@ -69,10 +69,10 @@
       --whats: #25D366;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     .skip-link { position: absolute; left: -9999px; top: 0; z-index: 10000; padding: 0.5rem 1rem; background: var(--roxo-texto); color: #fff; border-radius: 0 0 0.5rem 0; }
     .skip-link:focus { left: 0; }
-    :focus-visible { outline: 2px solid var(--ametista); outline-offset: 2px; }
+    :focus, :focus-visible { outline: none; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
