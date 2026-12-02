@@ -402,6 +402,9 @@
     .grade-cell-name { font-size: calc(0.95rem * 1.15); font-weight: 400; color: #1C0644; }
     .grade-cell-time { font-size: 1.25rem; font-weight: 700; color: #1C0644; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .grade-cell-pill { display: inline-block; border-radius: 999px; background: transparent; border: 2px solid #BD8E84; color: #1C0644; font-size: calc(0.78rem * 1.15); font-weight: 700; padding: 0.15rem 0.6rem; }
+    .grade-cell-mark { color: var(--rosa-apoio); font-weight: 700; font-size: 0.9em; line-height: 0; vertical-align: super; margin-left: 0.08em; }
+    .grade-note { margin: 1rem 0 0; font-size: 0.82rem; color: var(--roxo-texto); line-height: 1.45; opacity: 0.9; }
+    .grade-note .grade-mark { color: var(--rosa-apoio); font-weight: 700; }
     @media (max-width: 720px) {
       .grade-block-card { flex-direction: row; flex-wrap: wrap; gap: 0.6rem; padding: 0.8rem; }
       .grade-cell { flex: 1 1 calc(50% - 0.3rem); min-width: 0; padding: 0.5rem 0.6rem; }
@@ -409,6 +412,7 @@
       .grade-cell-name { font-size: calc(0.76rem * 1.15); }
       .grade-cell-time { font-size: 0.9rem; }
       .grade-cell-pill { font-size: calc(0.62rem * 1.15); padding: 0.12rem 0.48rem; }
+      .grade-note { font-size: 0.76rem; }
       .grade-block-tab { font-size: calc(0.72rem + 7px); padding: 0.32rem 0.8rem; }
     }
 
@@ -879,7 +883,7 @@
     let estadoPlanilha = "carregando"; // carregando | pronta | vazia | erro
     let dadosVersao = 0; // sobe quando os dados mudam, para invalidar o HTML em cache
     const gradeCache = new Map(); // HTML já montado por versão/unidade/grade
-    const AULAS_CACHE_KEY = "horarios:v1";
+    const AULAS_CACHE_KEY = "horarios:v2"; // v2: inclui tem_nivelamento
 
     /* Lê o CSV respeitando aspas, vírgulas e quebras de linha dentro de campos */
     function csvParaLinhas(texto) {
@@ -1017,6 +1021,7 @@
           aula: ler("aula"),
           faixaEtaria: ler("faixa_etaria"),
           regraIdade: ler("regra_idade"),
+          temNivelamento: ["sim", "x", "1", "true", "verdadeiro"].indexOf(chave(ler("tem_nivelamento"))) !== -1,
           inicioMin: inicioMin,
           fimMin: fimMin,
           periodo: periodoValido(ler("periodo"), inicioMin === null ? 0 : inicioMin),
@@ -1035,10 +1040,6 @@
           console.warn("Planilha de horários: linha " + numero + " ignorada (campo(s) vazio(s) ou inválido(s): " + faltando.join(", ") + ").");
           return;
         }
-        if (!registro.faixaEtaria) {
-          console.warn("Planilha de horários: linha " + numero + " sem faixa_etaria (será exibido \"Faixa etária a confirmar\").");
-        }
-
         aulas.push(registro);
       });
       return aulas;
@@ -1241,7 +1242,7 @@
         html += '<div class="grade-block-card">';
         g.lista.forEach(it => {
           html += '<div class="grade-cell">';
-          html += '<div class="grade-cell-name">' + escapeHtml(it.aula) + '</div>';
+          html += '<div class="grade-cell-name">' + escapeHtml(it.aula) + (it.temNivelamento ? '<span class="grade-cell-mark" title="Exige nivelamento" aria-label="exige nivelamento">*</span>' : '') + '</div>';
           html += '<div class="grade-cell-time">' + escapeHtml(it.inicio + " – " + it.fim) + '</div>';
           if (it.faixaEtaria) html += '<span class="grade-cell-pill">' + escapeHtml(it.faixaEtaria) + '</span>';
           html += '</div>';
@@ -1251,9 +1252,9 @@
       html += '</div>';
 
 
-      // Aviso único (não repetido por linha) quando alguma turma não tem faixa etária
-      if (items.some(it => !it.faixaEtaria)) {
-        html += '<p class="grade-note">Faixa etária: confirme com a unidade.</p>';
+      // Nota de rodapé única quando alguma turma da grade exige nivelamento
+      if (items.some(it => it.temNivelamento)) {
+        html += '<p class="grade-note"><span class="grade-mark">*</span> Turma com nivelamento obrigatório.</p>';
       }
 
       const whatsapp = unidade.whatsapp || "556199313330";
