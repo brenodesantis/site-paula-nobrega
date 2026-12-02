@@ -544,14 +544,16 @@
       .section { padding: 4rem 0; }
       /* Sobre: foto sempre abaixo do texto no celular, sem sobreposição */
       .about-photo { width: 100%; margin: 1.25rem 0 0; }
-      /* Foto + título na mesma linha; endereço (e botões) ocupam a largura toda */
+      /* Foto da unidade no topo do card; título e botões logo abaixo */
       .unit-main { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); align-items: start; gap: 0.75rem; position: relative; }
-      .unit-photo-wrap { display: none; }
+      .unit-photo-wrap { display: block; grid-column: 1 / -1; grid-row: 1; }
+      .unit-photo-wrap .unit-photo { width: 100%; aspect-ratio: 4 / 3; height: auto; }
       .unit-info { display: contents; }
+      .unit-title-row { grid-row: 2; }
       .unit-info h3 { grid-column: 1 / -1; grid-row: 1; color: #1C0644; margin: 0; font-size: clamp(1rem, 5vw, 1.25rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
-      .unit-address { grid-column: 1 / -1; grid-row: 2; font-size: 16px; display: none; }
+      .unit-address { grid-column: 1 / -1; grid-row: 3; font-size: 16px; display: none; }
       .unit-address svg { width: 18px; height: 18px; }
-      .unit-actions { grid-column: 1 / -1; grid-row: 2; min-width: 0; width: auto; margin-top: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; align-self: start; }
+      .unit-actions { grid-column: 1 / -1; grid-row: 3; min-width: 0; width: auto; margin-top: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; align-self: start; }
       .grade-buttons { display: flex; flex-direction: row; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
   .btn-ver-fotos { display: inline; }
       .grid-2 { grid-template-columns: 1fr; }
