@@ -524,12 +524,13 @@
       .pill-nav { gap: 0.5rem; }
     }
     @media (max-width: 720px) {
-      /* Abertura no celular: usa a altura visível (sem barra do navegador) e
-         corta o topo preto da foto, aproximando o assunto */
+      /* Abertura no celular: foto inteira (menor), apoiada no rodapé.
+         O fundo preto completa o topo e se funde com o preto da própria foto. */
       .hero {
         padding: 6rem 1rem calc(3rem + env(safe-area-inset-bottom, 0px));
+        background-color: #000;
         background-position: center bottom;
-        background-size: auto 117%;
+        background-size: auto 90%;
       }
       .nav-left, .nav-secondary, .nav-links, .nav-cta-desktop { display: none; }
       .pill-nav { gap: 0.5rem; padding: 0.5rem 0.9rem; }
