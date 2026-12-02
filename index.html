@@ -1173,6 +1173,109 @@
       return unidade.grades.filter(g => publicos.has(publicoDaGrade(g)));
     }
 
+    /* =========================================================================
+       TABS DE DIAS — abrevia só quando o texto completo invade a curva do card
+       ========================================================================= */
+    const DIAS_ABREVIADOS = {
+      segunda: "seg.", terca: "ter.", quarta: "qua.", quinta: "qui.",
+      sexta: "sex.", sabado: "sab.", domingo: "dom."
+    };
+    const REGEX_DIA_SEMANA = /\b(segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo)(?:\s*-?\s*feira)?\b/gi;
+
+    function chaveDia(texto) {
+      return chave(String(texto).replace(/\s*-?\s*feira$/i, ""));
+    }
+
+    /* Ex.: "Terça e quinta" -> "Ter. e qui."
+       "Segunda, quarta e sexta" -> "Seg., qua. e sex."
+       Com um único dia ("Sexta", "Sábado"), mantém o nome completo. */
+    function abreviarDias(texto) {
+      const original = String(texto == null ? "" : texto).trim();
+      if (!original) return original;
+
+      const dias = new Set();
+      original.replace(REGEX_DIA_SEMANA, (m) => {
+        const k = chaveDia(m);
+        if (DIAS_ABREVIADOS[k]) dias.add(k);
+        return m;
+      });
+      if (dias.size <= 1) return original;
+
+      let abreviado = original.replace(REGEX_DIA_SEMANA, (m) => {
+        const k = chaveDia(m);
+        return DIAS_ABREVIADOS[k] || m;
+      });
+      abreviado = abreviado.toLowerCase();
+      return abreviado.charAt(0).toUpperCase() + abreviado.slice(1);
+    }
+
+    let observadorTabs = null;
+
+    /* Largura real do texto, sem quebrar linha nem ser limitada pelo card.
+       Neutraliza max-width/white-space do CSS só durante a medição e restaura. */
+    function medirLarguraTab(tab, texto) {
+      if (tab.textContent !== texto) tab.textContent = texto;
+      const estiloOriginal = tab.getAttribute('style');
+      tab.style.whiteSpace = 'nowrap';
+      tab.style.maxWidth = 'none';
+      tab.style.width = 'max-content';
+      const largura = tab.offsetWidth;
+      if (estiloOriginal === null) tab.removeAttribute('style');
+      else tab.setAttribute('style', estiloOriginal);
+      return largura;
+    }
+
+    /* Mede o texto completo e decide entre completo e abreviado.
+       Sempre compara com a largura do card branco menos a curva + 12px. */
+    function ajustarTabDoCard(card) {
+      if (!card) return;
+      const block = card.parentElement;
+      const tab = block ? block.querySelector('.grade-block-tab') : null;
+      if (!tab) return;
+
+      const textoFull = tab.dataset.full || tab.textContent.trim();
+      const textoShort = tab.dataset.short || abreviarDias(textoFull);
+      if (tab.dataset.short !== textoShort) tab.dataset.short = textoShort;
+
+      // Um único dia (ou nada para abreviar): mantém o nome completo.
+      if (textoFull === textoShort) {
+        if (tab.textContent !== textoFull) tab.textContent = textoFull;
+        return;
+      }
+
+      // Painel fechado não tem largura: o ResizeObserver ajusta ao abrir.
+      if (!card.offsetWidth) return;
+
+      const larguraTexto = medirLarguraTab(tab, textoFull);
+      const raio = parseFloat(getComputedStyle(card).borderTopRightRadius) || 0;
+      const limite = card.offsetWidth - (raio + 12);
+      const alvo = larguraTexto > limite ? textoShort : textoFull;
+      if (tab.textContent !== alvo) tab.textContent = alvo;
+    }
+
+    function ajustarTabs() {
+      document.querySelectorAll('.grade-block-card').forEach(ajustarTabDoCard);
+    }
+
+    /* Um único ResizeObserver, observando só os cards brancos (nunca a tab). */
+    function observarTabs() {
+      const cards = document.querySelectorAll('.grade-block-card');
+      if (!('ResizeObserver' in window)) {
+        ajustarTabs();
+        return;
+      }
+      if (!observadorTabs) {
+        observadorTabs = new ResizeObserver((entradas) => {
+          entradas.forEach((entrada) => ajustarTabDoCard(entrada.target));
+        });
+      }
+      observadorTabs.disconnect();
+      cards.forEach((card) => {
+        observadorTabs.observe(card);
+        ajustarTabDoCard(card);
+      });
+    }
+
     /* Bloco de uma turma dentro da célula (desktop) */
     function blocoAula(it) {
       const cor = it.publico === "infantil" ? "infantil" : "adulto";
@@ -1240,7 +1343,9 @@
         }
         const cls = isSingle ? (isPaired ? 'is-paired' : 'is-full') : 'is-full';
         html += '<div class="grade-block ' + cls + '">';
-        html += '<div class="grade-block-tab ' + tabClass + '" data-full="' + escapeHtml(g.dias) + '">' + escapeHtml(g.dias) + '</div>';
+        const diasFull = g.dias;
+        const diasShort = abreviarDias(diasFull);
+        html += '<div class="grade-block-tab ' + tabClass + '" data-full="' + escapeHtml(diasFull) + '" data-short="' + escapeHtml(diasShort) + '">' + escapeHtml(diasFull) + '</div>';
         html += '<div class="grade-block-card">';
         g.lista.forEach(it => {
           html += '<div class="grade-cell">';
@@ -1418,6 +1523,7 @@
       }
       inner.innerHTML = html;
       inner.dataset.gradeKey = cacheKey;
+      observarTabs();
     }
 
     /* Se a planilha terminar de carregar com um painel aberto, atualiza só ele */
@@ -1571,7 +1677,7 @@
       renderUnits();
       fitUnitAddresses();
       fitHeroSlogan();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroSlogan).catch(() => {});
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHeroSlogan(); ajustarTabs(); }).catch(() => {});
       carregarAulas().then(atualizarPainelAberto);
       document.getElementById('units-list').addEventListener('click', (e) => {
         const photo = e.target.closest('.unit-photo');
