@@ -1229,6 +1229,8 @@
        Sempre compara com a largura do card branco menos a curva + 12px. */
     function ajustarTabDoCard(card) {
       if (!card) return;
+      // Evita trabalho pesado em cards de painéis fechados (eles continuam no DOM).
+      if (!card.closest('.grade-panel.open')) return;
       const block = card.parentElement;
       const tab = block ? block.querySelector('.grade-block-tab') : null;
       if (!tab) return;
@@ -1243,7 +1245,7 @@
         return;
       }
 
-      // Painel fechado não tem largura: o ResizeObserver ajusta ao abrir.
+      // Sem largura utilizável: o ResizeObserver ajusta quando houver layout.
       if (!card.offsetWidth) return;
 
       const larguraTexto = medirLarguraTab(tab, textoFull);
@@ -1254,12 +1256,12 @@
     }
 
     function ajustarTabs() {
-      document.querySelectorAll('.grade-block-card').forEach(ajustarTabDoCard);
+      document.querySelectorAll('.grade-panel.open .grade-block-card').forEach(ajustarTabDoCard);
     }
 
     /* Um único ResizeObserver, observando só os cards brancos (nunca a tab). */
     function observarTabs() {
-      const cards = document.querySelectorAll('.grade-block-card');
+      const cards = document.querySelectorAll('.grade-panel.open .grade-block-card');
       if (!('ResizeObserver' in window)) {
         ajustarTabs();
         return;
@@ -1551,6 +1553,7 @@
       renderPanel(unitIdx, grade);
       panel.classList.add('open');
       active = { unit: unitIdx, grade: grade };
+      observarTabs(); // painel acabou de abrir: agora os cards têm layout
       updateButtons(unitIdx);
       if (prevUnit !== null && prevUnit !== unitIdx) updateButtons(prevUnit);
     }
