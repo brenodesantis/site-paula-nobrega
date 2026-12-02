@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    /* Modo escuro ATIVO. Defina como true para desativá-lo temporariamente. */
+    window.DARK_MODE_DISABLED = true;
+    (function () {
+      try {
+        if (window.DARK_MODE_DISABLED) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          return;
+        }
+        var saved = localStorage.getItem('theme');
+        var theme = (saved === 'light' || saved === 'dark') ? saved : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="description" content="Studio Paula Nóbrega - Escola de dança em Brasília. Dança para todos os corpos e idades.">
   <meta name="theme-color" content="#F2ECF5">
   <link rel="canonical" href="https://studiopaulanobrega.com.br/">
@@ -74,7 +89,7 @@
     h1, h2, h3 { line-height: 1.2; margin: 0 0 0.75rem; }
     h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
     p { margin: 0 0 1rem; }
-    .container { width: min(1100px, 100% - 2rem); margin: 0 auto; overflow: hidden; }
+    .container { width: min(1100px, 100% - 2rem); margin: 0 auto; }
     .section { padding: 5rem 0; scroll-margin-top: 0; }
     .section-alt { background: color-mix(in srgb, var(--superficie) 45%, transparent); }
     .center { text-align: center; }
@@ -213,8 +228,8 @@
 
     /* Unidades */
     .units-list { display: grid; gap: 1.25rem; margin-top: 2rem; }
-    .unit-card { background: color-mix(in srgb, var(--superficie) 48%, transparent); border: 1px solid color-mix(in srgb, var(--borda) 50%, transparent); border-radius: 1rem; box-shadow: var(--sombra); overflow: hidden; backdrop-filter: blur(20px) saturate(190%); -webkit-backdrop-filter: blur(20px) saturate(190%); transition: transform 0.25s ease, box-shadow 0.25s ease; }
-    .unit-card:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(28, 6, 68, 0.12); }
+    .unit-card { background: color-mix(in srgb, var(--superficie) 48%, transparent); border: 1px solid color-mix(in srgb, var(--borda) 50%, transparent); border-radius: 1rem; box-shadow: var(--sombra); overflow: visible; backdrop-filter: blur(20px) saturate(190%); -webkit-backdrop-filter: blur(20px) saturate(190%); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .unit-card:hover { transform: translateY(-6px); box-shadow: 0 28px 60px rgba(28, 6, 68, 0.18); }
     .unit-main { display: flex; gap: 1rem; padding: 1rem; align-items: center; }
     .unit-photo-wrap { position: relative; flex: 0 0 auto; border-radius: 0.75rem; overflow: hidden; cursor: pointer; }
     .unit-photo-wrap .unit-photo { display: block; width: 178px; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 0.75rem; background: color-mix(in srgb, var(--rosa-apoio) 12%, var(--fundo)); transition: filter 0.25s ease, transform 0.25s ease; }
@@ -246,9 +261,10 @@
     .grade-btn[aria-expanded="true"] { background: var(--gradiente-marca); color: #fff; border-color: transparent; }
     .grade-btn.is-dimmed { opacity: 0.45; }
 
-    .grade-panel { overflow: hidden; height: 0; transition: height 0.35s ease; border-top: 1px solid transparent; }
-    .grade-panel.open { border-top-color: var(--borda); }
-    .grade-inner { padding: 1rem 1.25rem 1.25rem; }
+    .grade-panel { display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows 0.22s ease; border-top: 1px solid transparent; }
+    .grade-panel.open { grid-template-rows: 1fr; border-top-color: var(--borda); transition: grid-template-rows 0.32s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .grade-inner { min-height: 0; overflow: hidden; }
+    .grade-content { padding: 1rem 1.25rem 1.25rem; }
     .grade-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
     .grade-header h4 { margin: 0; font-size: 1rem; }
     /* Grade semanal (desktop, acima de 720px) */
@@ -342,9 +358,8 @@
       color: #1C0644;
       margin-bottom: 0;
       line-height: 1.3;
-      white-space: nowrap;
+      white-space: normal;
       overflow: hidden;
-      text-overflow: ellipsis;
       max-width: 100%;
     }
     .grade-block-tab.gradient { background: #AACBC1; color: #1C0644; }
@@ -733,7 +748,7 @@
               </div>
             </div>
             <div class="grade-panel" id="panel-0" data-panel-for="0">
-              <div class="grade-inner" id="panel-inner-0"></div>
+              <div class="grade-inner"><div class="grade-content" id="panel-inner-0"></div></div>
             </div>
           </article>
 
@@ -756,7 +771,7 @@
               </div>
             </div>
             <div class="grade-panel" id="panel-1" data-panel-for="1">
-              <div class="grade-inner" id="panel-inner-1"></div>
+              <div class="grade-inner"><div class="grade-content" id="panel-inner-1"></div></div>
             </div>
           </article>
 
@@ -778,7 +793,7 @@
               </div>
             </div>
             <div class="grade-panel" id="panel-2" data-panel-for="2">
-              <div class="grade-inner" id="panel-inner-2"></div>
+              <div class="grade-inner"><div class="grade-content" id="panel-inner-2"></div></div>
             </div>
           </article>
         </div>
@@ -846,6 +861,9 @@
 
     let dadosAulas = [];
     let estadoPlanilha = "carregando"; // carregando | pronta | vazia | erro
+    let dadosVersao = 0; // sobe quando os dados mudam, para invalidar o HTML em cache
+    const gradeCache = new Map(); // HTML já montado por versão/unidade/grade
+    const AULAS_CACHE_KEY = "horarios:v1";
 
     /* Lê o CSV respeitando aspas, vírgulas e quebras de linha dentro de campos */
     function csvParaLinhas(texto) {
@@ -1010,20 +1028,62 @@
       return aulas;
     }
 
+    /* =========================================================================
+       CARREGAMENTO DA PLANILHA
+       1) mostra na hora o último resultado salvo na sessão (se houver);
+       2) busca a versão atual em segundo plano e atualiza se mudou.
+       Assim o primeiro clique na grade nunca cai no "carregando".
+       ========================================================================= */
+    function aplicarDados(aulas) {
+      dadosAulas = aulas;
+      estadoPlanilha = dadosAulas.length ? "pronta" : "vazia";
+      dadosVersao++;
+      gradeCache.clear();
+    }
+
     async function carregarAulas() {
+      let cacheValido = false;
+      try {
+        const bruto = sessionStorage.getItem(AULAS_CACHE_KEY);
+        if (bruto) {
+          const salvo = JSON.parse(bruto);
+          if (salvo && Array.isArray(salvo.aulas)) {
+            aplicarDados(salvo.aulas);
+            cacheValido = true;
+            agendarPreRender();
+          }
+        }
+      } catch (erro) {
+        /* sessionStorage indisponível: segue direto para a rede */
+      }
+
       try {
         const resposta = await fetch(CSV_URL, { cache: "no-store" });
         if (!resposta.ok) throw new Error("HTTP " + resposta.status);
         const texto = await resposta.text();
-        dadosAulas = linhasParaAulas(csvParaLinhas(texto));
-        estadoPlanilha = dadosAulas.length ? "pronta" : "vazia";
+        const novasAulas = linhasParaAulas(csvParaLinhas(texto));
+        const estadoNovo = novasAulas.length ? "pronta" : "vazia";
+        const mudou = estadoPlanilha !== estadoNovo || JSON.stringify(novasAulas) !== JSON.stringify(dadosAulas);
+        if (mudou) {
+          aplicarDados(novasAulas);
+          try {
+            sessionStorage.setItem(AULAS_CACHE_KEY, JSON.stringify({ aulas: dadosAulas }));
+          } catch (erro) {
+            /* sem persistência: sem problema, o site segue funcionando */
+          }
+          agendarPreRender();
+        } else {
+          dadosAulas = novasAulas;
+        }
         if (estadoPlanilha === "vazia") {
           console.warn("Planilha de horários: nenhuma aula ativa encontrada.");
         }
       } catch (erro) {
         console.warn("Planilha de horários: não foi possível carregar.", erro);
-        dadosAulas = [];
-        estadoPlanilha = "erro";
+        if (!cacheValido) {
+          aplicarDados([]);
+          estadoPlanilha = "erro";
+        }
       }
     }
 
@@ -1201,7 +1261,7 @@
               </div>
             </div>
             <div class="grade-panel" id="panel-${idx}" data-panel-for="${idx}">
-              <div class="grade-inner" id="panel-inner-${idx}"></div>
+              <div class="grade-inner"><div class="grade-content" id="panel-inner-${idx}"></div></div>
             </div>
           </article>`;
       }).join('');
@@ -1224,229 +1284,77 @@
       });
     }
 
-    function prefersReducedMotion() {
-      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-
-    function clearPanelHandlers(panel) {
-      if (panel._heightHandler) {
-        panel.removeEventListener('transitionend', panel._heightHandler);
-        panel._heightHandler = null;
-      }
-    }
-
-    function openPanel(panel, inner) {
-      clearPanelHandlers(panel);
-      panel.classList.add('open');
-      if (prefersReducedMotion()) {
-        panel.style.height = 'auto';
-        return;
-      }
-      panel.style.height = '0px';
-      panel.offsetHeight;
-      panel.style.height = panel.scrollHeight + 'px';
-      const onEnd = (e) => {
-        if (e.propertyName !== 'height') return;
-        if (panel.classList.contains('open')) panel.style.height = 'auto';
-        panel.removeEventListener('transitionend', onEnd);
-        panel._heightHandler = null;
-      };
-      panel._heightHandler = onEnd;
-      panel.addEventListener('transitionend', onEnd);
-    }
-
-    function closePanel(panel) {
-      if (!panel.classList.contains('open')) return;
-      clearPanelHandlers(panel);
-      if (prefersReducedMotion()) {
-        panel.style.height = '0px';
-        panel.classList.remove('open');
-        return;
-      }
-      panel.style.height = panel.scrollHeight + 'px';
-      panel.classList.remove('open');
-      panel.offsetHeight;
-      panel.style.height = '0px';
-      const onEnd = (e) => {
-        if (e.propertyName !== 'height') return;
-        if (!panel.classList.contains('open')) panel.style.height = '0px';
-        panel.removeEventListener('transitionend', onEnd);
-        panel._heightHandler = null;
-      };
-      panel._heightHandler = onEnd;
-      panel.addEventListener('transitionend', onEnd);
-      setTimeout(() => {
-        if (!panel.classList.contains('open')) {
-          panel.style.height = '0px';
-          clearPanelHandlers(panel);
-        }
-      }, 450);
-    }
-
     let active = { unit: null, grade: null };
 
-    function updateButtons() {
-      document.querySelectorAll('.grade-btn').forEach(btn => {
-        const u = Number(btn.dataset.unit);
+    function updateButtons(unitIdx) {
+      const card = document.querySelector(`[data-unit-card="${unitIdx}"]`);
+      if (!card) return;
+      card.querySelectorAll('.grade-btn').forEach(btn => {
         const g = btn.dataset.grade;
-        const isActive = active.unit === u && active.grade === g;
-        const unitHasActive = active.unit === u && active.grade !== null;
+        const isActive = active.unit === unitIdx && active.grade === g;
+        const unitHasActive = active.unit === unitIdx && active.grade !== null;
         btn.setAttribute('aria-expanded', isActive ? 'true' : 'false');
         btn.classList.toggle('is-dimmed', unitHasActive && !isActive);
       });
     }
 
-    /* Ajusta as quinas do card conforme a largura da aba (tab) */
-    function ajustarQuinasBloco(block) {
-      const tab = block.querySelector('.grade-block-tab');
-      const card = block.querySelector('.grade-block-card');
-      if (!tab || !card) return;
-      const tabW = tab.getBoundingClientRect().width;
-      const cardW = card.getBoundingClientRect().width;
-      const r = 16;
-      if (cardW - tabW < r) {
-        card.style.borderTopRightRadius = '0px';
-        tab.style.borderTopRightRadius = r + 'px';
-      } else {
-        card.style.borderTopRightRadius = r + 'px';
-        tab.style.borderTopRightRadius = r + 'px';
-      }
-    }
-    function ajustarQuinasHorarios() {
-      document.querySelectorAll('.grade-block').forEach(ajustarQuinasBloco);
-    }
-    const roQuinas = (typeof ResizeObserver !== 'undefined') ? new ResizeObserver(entries => {
-      entries.forEach(e => {
-        const block = (e.target && e.target.closest) ? e.target.closest('.grade-block') : null;
-        if (block) ajustarQuinasBloco(block);
-      });
-    }) : null;
-    function observarBlocosHorarios() {
-      if (!roQuinas) return;
-      document.querySelectorAll('.grade-block').forEach(block => {
-        const tab = block.querySelector('.grade-block-tab');
-        const card = block.querySelector('.grade-block-card');
-        if (tab) roQuinas.observe(tab);
-        if (card) roQuinas.observe(card);
-      });
-    }
-
-    const ABREV_DIAS = {
-      "segunda": "seg.", "seg": "seg.",
-      "terca": "ter.", "ter": "ter.",
-      "quarta": "qua.", "qua": "qua.",
-      "quinta": "qui.", "qui": "qui.",
-      "sexta": "sex.", "sex": "sex.",
-      "sabado": "sab.", "sab": "sab.",
-      "domingo": "dom.", "dom": "dom."
-    };
-    function abreviarDias(dias) {
-      const abrev = String(dias || "").split(/\s+/).map(w => {
-        const k = chave(w);
-        return (k in ABREV_DIAS) ? ABREV_DIAS[k] : w;
-      }).join(" ");
-      // primeira letra maiúscula
-      return abrev.charAt(0).toUpperCase() + abrev.slice(1);
-    }
-    function ajustarHorarios() {
-      document.querySelectorAll('.grade-cell-time').forEach(el => {
-        // restaura tamanho base
-        el.style.fontSize = '';
-        const minSize = 0.8; // rem
-        const baseSize = 1.25; // rem
-        let size = baseSize;
-        // reduz até caber ou atingir o mínimo
-        while (size > minSize && el.scrollWidth > el.clientWidth + 1) {
-          size = Math.round((size - 0.05) * 100) / 100;
-          el.style.fontSize = size + 'rem';
-          // força reflow
-          void el.offsetWidth;
-        }
-      });
-    }
-    function ajustarAbas() {
-      document.querySelectorAll('.grade-block-tab').forEach(tab => {
-        const full = tab.getAttribute('data-full') || tab.textContent;
-        if (!tab.getAttribute('data-full')) tab.setAttribute('data-full', full);
-        // mede se o texto completo ocuparia mais de uma linha
-        tab.style.whiteSpace = 'normal';
-        tab.textContent = 'X';  // texto curto = uma linha (referência de altura)
-        void tab.offsetWidth;
-        const singleLineHeight = tab.scrollHeight;
-        tab.textContent = full;
-        void tab.offsetWidth;
-        const wouldWrap = tab.scrollHeight > singleLineHeight + 2;
-        // restaura nowrap
-        tab.style.whiteSpace = '';
-        if (wouldWrap) {
-          tab.textContent = abreviarDias(full);
-        } else {
-          tab.textContent = full;
-        }
-      });
+    /* Monta antecipadamente o HTML de todas as grades (em tempo ocioso),
+       para o clique só trocar o conteúdo, sem trabalho pesado. */
+    function agendarPreRender() {
+      const tarefa = () => {
+        if (estadoPlanilha !== "pronta") return;
+        unidadesInfo.forEach((u, idx) => {
+          u.grades.forEach(g => {
+            const k = dadosVersao + '|' + estadoPlanilha + '|' + idx + '|' + g;
+            if (!gradeCache.has(k)) gradeCache.set(k, buildGradeContent(u, g, idx));
+          });
+        });
+      };
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(tarefa, { timeout: 1500 });
+      else setTimeout(tarefa, 150);
     }
 
     function renderPanel(unitIdx, grade) {
       const unit = unidadesInfo[unitIdx];
       const inner = document.getElementById(`panel-inner-${unitIdx}`);
-      inner.innerHTML = `
-        ${buildGradeContent(unit, grade, unitIdx)}
-      `;
-      requestAnimationFrame(() => { ajustarAbas(); ajustarHorarios(); });
-      observarBlocosHorarios();
-      ajustarQuinasHorarios();
+      const cacheKey = dadosVersao + '|' + estadoPlanilha + '|' + unitIdx + '|' + grade;
+      if (inner.dataset.gradeKey === cacheKey) return;
+      let html = gradeCache.get(cacheKey);
+      if (html === undefined) {
+        html = buildGradeContent(unit, grade, unitIdx);
+        gradeCache.set(cacheKey, html);
+      }
+      inner.innerHTML = html;
+      inner.dataset.gradeKey = cacheKey;
     }
 
     /* Se a planilha terminar de carregar com um painel aberto, atualiza só ele */
     function atualizarPainelAberto() {
       if (active.unit === null || active.grade === null) return;
       renderPanel(active.unit, active.grade);
-      const panel = document.getElementById(`panel-${active.unit}`);
-      if (panel.classList.contains('open')) panel.style.height = 'auto';
     }
 
     function handleGradeClick(unitIdx, grade) {
       const panel = document.getElementById(`panel-${unitIdx}`);
-      const inner = document.getElementById(`panel-inner-${unitIdx}`);
+      const prevUnit = active.unit;
+      const isSame = prevUnit === unitIdx && active.grade === grade;
 
-      if (active.unit === unitIdx && active.grade === grade) {
+      if (isSame) {
         active = { unit: null, grade: null };
-        closePanel(panel);
-        updateButtons();
+        panel.classList.remove('open');
+        updateButtons(unitIdx);
         return;
       }
 
-      if (active.unit !== null && active.unit !== unitIdx) {
-        const prevPanel = document.getElementById(`panel-${active.unit}`);
-        closePanel(prevPanel);
+      if (prevUnit !== null && prevUnit !== unitIdx) {
+        document.getElementById(`panel-${prevUnit}`).classList.remove('open');
       }
 
-      if (panel.classList.contains('open')) {
-        panel.style.height = panel.scrollHeight + 'px';
-      }
       renderPanel(unitIdx, grade);
+      panel.classList.add('open');
       active = { unit: unitIdx, grade: grade };
-
-      if (panel.classList.contains('open')) {
-        if (prefersReducedMotion()) {
-          panel.style.height = 'auto';
-        } else {
-          clearPanelHandlers(panel);
-          panel.offsetHeight;
-          panel.style.height = panel.scrollHeight + 'px';
-          const onEnd = (e) => {
-            if (e.propertyName !== 'height') return;
-            if (active.unit === unitIdx && panel.classList.contains('open')) panel.style.height = 'auto';
-            panel.removeEventListener('transitionend', onEnd);
-            panel._heightHandler = null;
-          };
-          panel._heightHandler = onEnd;
-          panel.addEventListener('transitionend', onEnd);
-        }
-      } else {
-        openPanel(panel, inner);
-      }
-      updateButtons();
+      updateButtons(unitIdx);
+      if (prevUnit !== null && prevUnit !== unitIdx) updateButtons(prevUnit);
     }
 
 
@@ -1586,15 +1494,6 @@
       });
       window.addEventListener('resize', () => {
         fitUnitAddresses();
-        ajustarQuinasHorarios();
-        ajustarAbas();
-        ajustarHorarios();
-        if (active.unit !== null) {
-          const panel = document.getElementById(`panel-${active.unit}`);
-          if (panel.classList.contains('open') && !prefersReducedMotion()) {
-            panel.style.height = 'auto';
-          }
-        }
       });
 
       document.getElementById('year').textContent = new Date().getFullYear();
