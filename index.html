@@ -1050,11 +1050,12 @@
        2) busca a versão atual em segundo plano e atualiza se mudou.
        Assim o primeiro clique na grade nunca cai no "carregando".
        ========================================================================= */
-    function aplicarDados(aulas) {
+    function aplicarDados(aulas, estado) {
       dadosAulas = aulas;
-      estadoPlanilha = dadosAulas.length ? "pronta" : "vazia";
+      estadoPlanilha = estado || (dadosAulas.length ? "pronta" : "vazia");
       dadosVersao++;
       gradeCache.clear();
+      atualizarBotoesGrades();
     }
 
     async function carregarAulas() {
@@ -1097,8 +1098,7 @@
       } catch (erro) {
         console.warn("Planilha de horários: não foi possível carregar.", erro);
         if (!cacheValido) {
-          aplicarDados([]);
-          estadoPlanilha = "erro";
+          aplicarDados([], "erro");
         }
       }
     }
@@ -1129,7 +1129,7 @@
         foto: "https://placehold.co/640x480/e8ddd5/2E1446?text=Am%C3%A9rica+Office+Tower",
         maps: "https://maps.app.goo.gl/AfrH6hwksSLvZVxi7",
         whatsapp: "556199313330",
-        grades: ["adulto"]
+        grades: ["infantil", "adulto"]
       }
     ];
 
@@ -1149,6 +1149,25 @@
       if (na === nb) return true;
       // tolera diferenças como "Centro de Dança" x "Centro de Dança DF"
       return na.length >= 4 && nb.length >= 4 && (na.indexOf(nb) === 0 || nb.indexOf(na) === 0);
+    }
+
+    /* Públicos que realmente têm aula ativa na planilha para esta unidade */
+    function publicosDisponiveis(unidade) {
+      const nomes = [unidade.nome, unidade.planilha].filter(Boolean);
+      const publicos = new Set();
+      dadosAulas.forEach(d => {
+        if (d.publico && nomes.some(n => mesmaUnidade(d.unidade, n))) publicos.add(d.publico);
+      });
+      return publicos;
+    }
+
+    /* Grades que devem ter botão:
+       - enquanto não deu para verificar (carregando/erro), mostra todas as configuradas;
+       - depois de verificar, só as que têm pelo menos uma aula ativa. */
+    function gradesVisiveis(unidade) {
+      if (estadoPlanilha === "carregando" || estadoPlanilha === "erro") return unidade.grades;
+      const publicos = publicosDisponiveis(unidade);
+      return unidade.grades.filter(g => publicos.has(publicoDaGrade(g)));
     }
 
     /* Bloco de uma turma dentro da célula (desktop) */
@@ -1251,7 +1270,7 @@
     function renderUnits() {
       const container = document.getElementById('units-list');
       container.innerHTML = unidadesInfo.map((u, idx) => {
-        const gradeBtns = u.grades.map(g => (
+        const gradeBtns = gradesVisiveis(u).map(g => (
           `<button type="button" class="grade-btn" data-unit="${idx}" data-grade="${g}" aria-expanded="false" aria-controls="panel-${idx}">${gradeLabel(g)}</button>`
         )).join('');
         return `
@@ -1314,13 +1333,40 @@
       });
     }
 
+    /* Remove/acrescenta botões conforme a planilha, sem remontar os cards.
+       Só mexe no DOM quando a lista de grades realmente muda. */
+    function atualizarBotoesGrades() {
+      unidadesInfo.forEach((u, idx) => {
+        const card = document.querySelector(`[data-unit-card="${idx}"]`);
+        if (!card) return;
+        const container = card.querySelector('.grade-buttons');
+        if (!container) return;
+
+        const visiveis = gradesVisiveis(u);
+        const atuais = Array.from(container.querySelectorAll('.grade-btn')).map(b => b.dataset.grade);
+        if (visiveis.join('|') === atuais.join('|')) return;
+
+        container.innerHTML = visiveis.map(g => (
+          `<button type="button" class="grade-btn" data-unit="${idx}" data-grade="${g}" aria-expanded="false" aria-controls="panel-${idx}">${gradeLabel(g)}</button>`
+        )).join('');
+
+        // Se a grade aberta deixou de existir, fecha o painel dessa unidade
+        if (active.unit === idx && active.grade !== null && visiveis.indexOf(active.grade) === -1) {
+          const panel = document.getElementById(`panel-${idx}`);
+          if (panel) panel.classList.remove('open');
+          active = { unit: null, grade: null };
+        }
+        updateButtons(idx);
+      });
+    }
+
     /* Monta antecipadamente o HTML de todas as grades (em tempo ocioso),
        para o clique só trocar o conteúdo, sem trabalho pesado. */
     function agendarPreRender() {
       const tarefa = () => {
         if (estadoPlanilha !== "pronta") return;
         unidadesInfo.forEach((u, idx) => {
-          u.grades.forEach(g => {
+          gradesVisiveis(u).forEach(g => {
             const k = dadosVersao + '|' + estadoPlanilha + '|' + idx + '|' + g;
             if (!gradeCache.has(k)) gradeCache.set(k, buildGradeContent(u, g, idx));
           });
