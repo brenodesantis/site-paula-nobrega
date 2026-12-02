@@ -201,9 +201,9 @@
     .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0.2rem 0 0; }
     .hero .slogan { font-size: min(1.55rem, calc((100vw - 2.5rem) / 22.5)); font-weight: 700; -webkit-text-stroke: 0.3px currentColor; color: #FFFFFF; margin: 0; max-width: none; white-space: nowrap; text-wrap: nowrap; overflow-wrap: normal; word-break: keep-all; text-shadow: 0 2px 12px rgba(0,0,0,0.75), 0 4px 24px rgba(0,0,0,0.5); }
     .hero .slogan .slogan-line { display: inline; }
-    /* Com 21px ou menos de fonte, a frase quebra depois de "liberdade" e passa a 24px */
+    /* Celular: cada linha fica em uma linha só e a fonte diminui até as duas caberem */
     @media (max-width: 512.5px) {
-      .hero .slogan { font-size: min(24px, calc((100vw - 2rem) / 11.6)); white-space: normal; text-wrap: wrap; }
+      .hero .slogan { font-size: min(24px, calc((100vw - 2rem) / 13.2)); white-space: nowrap; text-wrap: nowrap; }
       .hero .slogan .slogan-line { display: block; }
     }
     .hero-cta { margin-top: 1.25rem; }
@@ -1302,6 +1302,33 @@
       }).join('');
     }
 
+    /* Frase da abertura: mantém exatamente as duas linhas.
+       Se a maior linha não couber, diminui a fonte das duas juntas. */
+    function fitHeroSlogan() {
+      const slogan = document.querySelector('.hero .slogan');
+      if (!slogan) return;
+      slogan.style.removeProperty('font-size');
+      if (!window.matchMedia('(max-width: 512.5px)').matches) return;
+
+      const hero = document.querySelector('.hero');
+      if (!hero) return;
+      const estilo = getComputedStyle(hero);
+      const disponivel = hero.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
+      if (disponivel <= 0) return;
+
+      let maior = 0;
+      slogan.querySelectorAll('.slogan-line').forEach(el => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        maior = Math.max(maior, range.getBoundingClientRect().width);
+      });
+      if (!maior || maior <= disponivel) return;
+
+      const base = parseFloat(getComputedStyle(slogan).fontSize);
+      const novo = Math.max(12, base * (disponivel / maior) * 0.99);
+      slogan.style.fontSize = novo.toFixed(2) + 'px';
+    }
+
     /* Reduz a fonte do endereço (de 16px até 11px) apenas se ele não couber
        na caixa de altura fixa. Assim o endereço nunca altera o card. */
     function fitUnitAddresses() {
@@ -1540,6 +1567,8 @@
 
       renderUnits();
       fitUnitAddresses();
+      fitHeroSlogan();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroSlogan).catch(() => {});
       carregarAulas().then(atualizarPainelAberto);
       document.getElementById('units-list').addEventListener('click', (e) => {
         const photo = e.target.closest('.unit-photo');
@@ -1556,6 +1585,7 @@
       });
       window.addEventListener('resize', () => {
         fitUnitAddresses();
+        fitHeroSlogan();
       });
 
       document.getElementById('year').textContent = new Date().getFullYear();
