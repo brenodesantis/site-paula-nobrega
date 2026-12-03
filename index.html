@@ -269,10 +269,11 @@
       touch-action: manipulation;
     }
 
-    .grade-panel { display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows 0.22s ease; border-top: 1px solid transparent; }
-    .grade-panel.open { grid-template-rows: 1fr; border-top-color: var(--borda); transition: grid-template-rows 0.24s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .grade-panel { display: grid; grid-template-rows: 0fr; overflow: hidden; border-top: 1px solid transparent; transition: border-color 0.2s ease; }
+    .grade-panel.open { grid-template-rows: 1fr; border-top-color: var(--borda); }
     .grade-inner { min-height: 0; overflow: hidden; }
-    .grade-content { padding: 1rem 1.25rem 1.25rem; }
+    .grade-content { padding: 1rem 1.25rem 1.25rem; opacity: 0; transform: translateY(-4px); transition: opacity 0.16s ease, transform 0.16s ease; }
+    .grade-panel.open .grade-content { opacity: 1; transform: translateY(0); }
     .grade-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
     .grade-header h4 { margin: 0; font-size: 1rem; }
     /* Grade semanal (desktop, acima de 720px) */
@@ -423,7 +424,10 @@
     .galeria-modal { position: fixed; inset: 0; z-index: 9998; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.85); padding: 1rem; }
     .galeria-modal.open { display: flex; }
     .galeria-content { position: relative; max-width: min(90vw, 900px); max-height: 90vh; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
-    .galeria-img { max-width: 100%; max-height: 70vh; border-radius: 0.75rem; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.5); background: #fff; }
+    .galeria-img { max-width: 100%; max-height: 70vh; border-radius: 0.75rem; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.5); background: #fff; transition: opacity 0.2s ease; }
+    .galeria-img.is-loading { opacity: 0.35; }
+    .galeria-content.is-loading::after { content: ""; position: absolute; left: 50%; top: calc(50% - 1.5rem); width: 2.5rem; height: 2.5rem; margin-left: -1.25rem; border: 3px solid rgba(255,255,255,0.25); border-top-color: #fff; border-radius: 50%; animation: galeria-spin 0.8s linear infinite; pointer-events: none; }
+    @keyframes galeria-spin { to { transform: rotate(360deg); } }
     .galeria-close { position: absolute; top: 0.5rem; right: 0.5rem; width: 60px; height: 60px; border: none; background: transparent; color: #fff; font-size: 2.625rem; font-weight: 400; cursor: pointer; display: flex; align-items: center; justify-content: center; text-shadow: 0 2px 8px rgba(0,0,0,0.8); transition: opacity 0.2s ease, transform 0.2s ease; }
     .galeria-close:hover { opacity: 0.7; transform: scale(1.1); }
     .galeria-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 66px; height: 66px; border: none; background: transparent; color: #fff; font-size: 3.375rem; font-weight: 400; cursor: pointer; display: flex; align-items: center; justify-content: center; text-shadow: 0 2px 8px rgba(0,0,0,0.8); transition: opacity 0.2s ease, transform 0.2s ease; }
@@ -1568,7 +1572,7 @@
       renderPanel(unitIdx, grade);
       panel.classList.add('open');
       active = { unit: unitIdx, grade: grade };
-      observarTabs(); // painel acabou de abrir: agora os cards têm layout
+      requestAnimationFrame(() => observarTabs());
       updateButtons(unitIdx);
       if (prevUnit !== null && prevUnit !== unitIdx) updateButtons(prevUnit);
     }
@@ -1583,6 +1587,21 @@
       "América Office Tower": ["https://placehold.co/900x600/e8ddd5/2E1446?text=Am%C3%A9rica+Office+Tower", "https://placehold.co/900x600/e8ddd5/2E1446?text=Am%C3%A9rica+Office+Tower+2"]
     };
     let galeriaAtual = { fotos: [], idx: 0 };
+    const galeriaPreload = new Map();
+    function preloadFoto(src) {
+      if (!src || galeriaPreload.has(src)) return galeriaPreload.get(src);
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = src;
+      galeriaPreload.set(src, im);
+      return im;
+    }
+    function preloadAdjacentes() {
+      const { fotos, idx } = galeriaAtual;
+      if (fotos.length < 2) return;
+      preloadFoto(fotos[(idx + 1) % fotos.length]);
+      preloadFoto(fotos[(idx - 1 + fotos.length) % fotos.length]);
+    }
     function abrirGaleria(unidadeNome) {
       const fotos = fotosUnidades[unidadeNome] || [];
       if (!fotos.length) return;
@@ -1592,6 +1611,8 @@
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       mostrarFotoGaleria();
+      // Pré-carrega as demais em segundo plano
+      fotos.forEach((src, i) => { if (i !== 0) preloadFoto(src); });
       document.body.style.overflow = 'hidden';
     }
     function fecharGaleria() {
@@ -1600,19 +1621,49 @@
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      const content = modal.querySelector('.galeria-content');
+      const img = modal.querySelector('.galeria-img');
+      if (content) content.classList.remove('is-loading');
+      if (img) img.classList.remove('is-loading');
     }
     function mostrarFotoGaleria() {
-      const img = document.querySelector('.galeria-img');
-      const counter = document.querySelector('.galeria-counter');
-      const prev = document.querySelector('.galeria-nav.prev');
-      const next = document.querySelector('.galeria-nav.next');
+      const modal = document.getElementById('galeria-modal');
+      const img = modal ? modal.querySelector('.galeria-img') : null;
+      const content = modal ? modal.querySelector('.galeria-content') : null;
+      const counter = modal ? modal.querySelector('.galeria-counter') : null;
+      const prev = modal ? modal.querySelector('.galeria-nav.prev') : null;
+      const next = modal ? modal.querySelector('.galeria-nav.next') : null;
       const { fotos, idx } = galeriaAtual;
       if (!img || !fotos.length) return;
-      img.src = fotos[idx];
+      const src = fotos[idx];
       if (counter) counter.textContent = (idx + 1) + ' / ' + fotos.length;
       const multi = fotos.length > 1;
       if (prev) prev.style.visibility = multi ? 'visible' : 'hidden';
       if (next) next.style.visibility = multi ? 'visible' : 'hidden';
+
+      // Mostra a imagem imediatamente (render progressivo) e remove o loading ao decodificar
+      if (img.getAttribute('src') !== src) {
+        img.classList.add('is-loading');
+        if (content) content.classList.add('is-loading');
+        img.src = src;
+        const pronto = () => {
+          if (galeriaAtual.fotos[galeriaAtual.idx] !== src) return;
+          img.classList.remove('is-loading');
+          if (content) content.classList.remove('is-loading');
+        };
+        if (img.complete && img.naturalWidth) {
+          pronto();
+        } else if (img.decode) {
+          img.decode().then(pronto).catch(() => { img.addEventListener('load', pronto, { once: true }); img.addEventListener('error', pronto, { once: true }); });
+        } else {
+          img.addEventListener('load', pronto, { once: true });
+          img.addEventListener('error', pronto, { once: true });
+        }
+      } else {
+        img.classList.remove('is-loading');
+        if (content) content.classList.remove('is-loading');
+      }
+      preloadAdjacentes();
     }
     function navGaleria(delta) {
       const { fotos, idx } = galeriaAtual;
@@ -1620,6 +1671,20 @@
       galeriaAtual.idx = (idx + delta + fotos.length) % fotos.length;
       mostrarFotoGaleria();
     }
+    function preloadFotosUnidade(idx) {
+      const nome = unidadesInfo[idx] && unidadesInfo[idx].nome;
+      const fotos = nome && fotosUnidades[nome];
+      if (fotos && fotos[0]) preloadFoto(fotos[0]);
+    }
+    document.addEventListener('pointerenter', (e) => {
+      const t = e.target.closest('.btn-ver-fotos, .unit-photo-wrap');
+      if (t) preloadFotosUnidade(Number(t.closest('[data-unit-card]')?.dataset.unitCard));
+    }, true);
+    document.addEventListener('touchstart', (e) => {
+      const t = e.target.closest('.btn-ver-fotos, .unit-photo-wrap');
+      if (t) preloadFotosUnidade(Number(t.closest('[data-unit-card]')?.dataset.unitCard));
+    }, { passive: true });
+
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('.btn-ver-fotos');
       if (btn) {
@@ -1722,7 +1787,7 @@
     <div class="galeria-content">
       <button type="button" class="galeria-close" aria-label="Fechar galeria">&times;</button>
       <button type="button" class="galeria-nav prev" aria-label="Foto anterior">&#8249;</button>
-      <img class="galeria-img" src="" alt="Foto da unidade" loading="lazy" decoding="async">
+      <img class="galeria-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Foto da unidade" decoding="async" fetchpriority="high">
       <button type="button" class="galeria-nav next" aria-label="Próxima foto">&#8250;</button>
       <span class="galeria-counter"></span>
     </div>
