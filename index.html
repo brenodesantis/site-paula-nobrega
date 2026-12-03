@@ -270,7 +270,7 @@
     }
 
     .grade-panel { display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows 0.22s ease; border-top: 1px solid transparent; }
-    .grade-panel.open { grid-template-rows: 1fr; border-top-color: var(--borda); transition: grid-template-rows 0.32s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .grade-panel.open { grid-template-rows: 1fr; border-top-color: var(--borda); transition: grid-template-rows 0.24s cubic-bezier(0.22, 0.61, 0.36, 1); }
     .grade-inner { min-height: 0; overflow: hidden; }
     .grade-content { padding: 1rem 1.25rem 1.25rem; }
     .grade-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
@@ -1210,72 +1210,87 @@
     }
 
     let observadorTabs = null;
+    const larguraTabCache = new Map(); // texto completo -> largura em px (fonte estável)
 
-    /* Largura real do texto, sem quebrar linha nem ser limitada pelo card.
-       Neutraliza max-width/white-space do CSS só durante a medição e restaura. */
-    function medirLarguraTab(tab, texto) {
-      if (tab.textContent !== texto) tab.textContent = texto;
-      const estiloOriginal = tab.getAttribute('style');
-      tab.style.whiteSpace = 'nowrap';
-      tab.style.maxWidth = 'none';
-      tab.style.width = 'max-content';
-      const largura = tab.offsetWidth;
-      if (estiloOriginal === null) tab.removeAttribute('style');
-      else tab.setAttribute('style', estiloOriginal);
-      return largura;
-    }
-
-    /* Mede o texto completo e decide entre completo e abreviado.
-       Sempre compara com a largura do card branco menos a curva + 12px. */
-    function ajustarTabDoCard(card) {
-      if (!card) return;
-      // Evita trabalho pesado em cards de painéis fechados (eles continuam no DOM).
-      if (!card.closest('.grade-panel.open')) return;
-      const block = card.parentElement;
-      const tab = block ? block.querySelector('.grade-block-tab') : null;
-      if (!tab) return;
-
-      const textoFull = tab.dataset.full || tab.textContent.trim();
-      const textoShort = tab.dataset.short || abreviarDias(textoFull);
-      if (tab.dataset.short !== textoShort) tab.dataset.short = textoShort;
-
-      // Um único dia (ou nada para abreviar): mantém o nome completo.
-      if (textoFull === textoShort) {
-        if (tab.textContent !== textoFull) tab.textContent = textoFull;
-        return;
-      }
-
-      // Sem largura utilizável: o ResizeObserver ajusta quando houver layout.
-      if (!card.offsetWidth) return;
-
-      const larguraTexto = medirLarguraTab(tab, textoFull);
-      const raio = parseFloat(getComputedStyle(card).borderTopRightRadius) || 0;
-      const limite = card.offsetWidth - (raio + 12);
-      const alvo = larguraTexto > limite ? textoShort : textoFull;
-      if (tab.textContent !== alvo) tab.textContent = alvo;
+    /* Mede a largura do texto completo em lote: 2 reflows para N tabs, em vez de 2*N. */
+    function medirLargurasTabs(itens) {
+      const pendentes = [];
+      itens.forEach(item => {
+        const cached = larguraTabCache.get(item.textoFull);
+        if (cached !== undefined) {
+          item.larguraTexto = cached;
+        } else {
+          item.estiloOriginal = item.tab.getAttribute('style');
+          item.tab.style.whiteSpace = 'nowrap';
+          item.tab.style.maxWidth = 'none';
+          item.tab.style.width = 'max-content';
+          if (item.tab.textContent !== item.textoFull) item.tab.textContent = item.textoFull;
+          pendentes.push(item);
+        }
+      });
+      if (!pendentes.length) return;
+      // Leitura em lote (1 reflow) após todas as escritas acima
+      pendentes.forEach(item => { item.larguraTexto = item.tab.offsetWidth; });
+      // Restaura estilos em lote
+      pendentes.forEach(item => {
+        larguraTabCache.set(item.textoFull, item.larguraTexto);
+        if (item.estiloOriginal === null) item.tab.removeAttribute('style');
+        else item.tab.setAttribute('style', item.estiloOriginal);
+      });
     }
 
     function ajustarTabs() {
-      document.querySelectorAll('.grade-panel.open .grade-block-card').forEach(ajustarTabDoCard);
+      const cards = document.querySelectorAll('.grade-panel.open .grade-block-card');
+      if (!cards.length) return;
+
+      // Fase de leitura: coleta dados sem escrever no DOM
+      const itens = [];
+      cards.forEach(card => {
+        const block = card.parentElement;
+        const tab = block ? block.querySelector('.grade-block-tab') : null;
+        if (!tab) return;
+        const textoFull = tab.dataset.full || tab.textContent.trim();
+        const textoShort = tab.dataset.short || abreviarDias(textoFull);
+        if (tab.dataset.short !== textoShort) tab.dataset.short = textoShort;
+        if (textoFull === textoShort) {
+          if (tab.textContent !== textoFull) tab.textContent = textoFull;
+          return;
+        }
+        const cardWidth = card.offsetWidth;
+        if (!cardWidth) return;
+        itens.push({ tab, textoFull, textoShort, cardWidth, raio: parseFloat(getComputedStyle(card).borderTopRightRadius) || 0 });
+      });
+
+      if (!itens.length) return;
+      medirLargurasTabs(itens);
+
+      // Fase de escrita: aplica decisão sem leituras de layout
+      itens.forEach(item => {
+        const limite = item.cardWidth - (item.raio + 12);
+        const alvo = item.larguraTexto > limite ? item.textoShort : item.textoFull;
+        if (item.tab.textContent !== alvo) item.tab.textContent = alvo;
+      });
     }
 
-    /* Um único ResizeObserver, observando só os cards brancos (nunca a tab). */
+    let ajusteTabsRaf = 0;
+    function agendarAjusteTabs() {
+      if (ajusteTabsRaf) return;
+      ajusteTabsRaf = requestAnimationFrame(() => {
+        ajusteTabsRaf = 0;
+        ajustarTabs();
+      });
+    }
+
+    /* Um único ResizeObserver; ajustes em lote via rAF para evitar thrash. */
     function observarTabs() {
       const cards = document.querySelectorAll('.grade-panel.open .grade-block-card');
-      if (!('ResizeObserver' in window)) {
-        ajustarTabs();
-        return;
-      }
+      if (!('ResizeObserver' in window)) { ajustarTabs(); return; }
       if (!observadorTabs) {
-        observadorTabs = new ResizeObserver((entradas) => {
-          entradas.forEach((entrada) => ajustarTabDoCard(entrada.target));
-        });
+        observadorTabs = new ResizeObserver(() => { agendarAjusteTabs(); });
       }
       observadorTabs.disconnect();
-      cards.forEach((card) => {
-        observadorTabs.observe(card);
-        ajustarTabDoCard(card);
-      });
+      cards.forEach(card => observadorTabs.observe(card));
+      agendarAjusteTabs();
     }
 
     /* Bloco de uma turma dentro da célula (desktop) */
@@ -1525,13 +1540,13 @@
       }
       inner.innerHTML = html;
       inner.dataset.gradeKey = cacheKey;
-      observarTabs();
     }
 
     /* Se a planilha terminar de carregar com um painel aberto, atualiza só ele */
     function atualizarPainelAberto() {
       if (active.unit === null || active.grade === null) return;
       renderPanel(active.unit, active.grade);
+      observarTabs();
     }
 
     function handleGradeClick(unitIdx, grade) {
