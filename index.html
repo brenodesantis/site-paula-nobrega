@@ -1386,125 +1386,6 @@
       return unidade.grades.filter(g => publicos.has(publicoDaGrade(g)));
     }
 
-    /* =========================================================================
-       TABS DE DIAS — abrevia só quando o texto completo invade a curva do card
-       ========================================================================= */
-    const DIAS_ABREVIADOS = {
-      segunda: "seg.", terca: "ter.", quarta: "qua.", quinta: "qui.",
-      sexta: "sex.", sabado: "sab.", domingo: "dom."
-    };
-    const REGEX_DIA_SEMANA = /\b(segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo)(?:\s*-?\s*feira)?\b/gi;
-
-    function chaveDia(texto) {
-      return chave(String(texto).replace(/\s*-?\s*feira$/i, ""));
-    }
-
-    /* Ex.: "Terça e quinta" -> "Ter. e qui."
-       "Segunda, quarta e sexta" -> "Seg., qua. e sex."
-       Com um único dia ("Sexta", "Sábado"), mantém o nome completo. */
-    function abreviarDias(texto) {
-      const original = String(texto == null ? "" : texto).trim();
-      if (!original) return original;
-
-      const dias = new Set();
-      original.replace(REGEX_DIA_SEMANA, (m) => {
-        const k = chaveDia(m);
-        if (DIAS_ABREVIADOS[k]) dias.add(k);
-        return m;
-      });
-      if (dias.size <= 1) return original;
-
-      let abreviado = original.replace(REGEX_DIA_SEMANA, (m) => {
-        const k = chaveDia(m);
-        return DIAS_ABREVIADOS[k] || m;
-      });
-      abreviado = abreviado.toLowerCase();
-      return abreviado.charAt(0).toUpperCase() + abreviado.slice(1);
-    }
-
-    let observadorTabs = null;
-    const larguraTabCache = new Map(); // texto completo -> largura em px (fonte estável)
-
-    /* Mede a largura do texto completo em lote: 2 reflows para N tabs, em vez de 2*N. */
-    function medirLargurasTabs(itens) {
-      const pendentes = [];
-      itens.forEach(item => {
-        const cached = larguraTabCache.get(item.textoFull);
-        if (cached !== undefined) {
-          item.larguraTexto = cached;
-        } else {
-          item.estiloOriginal = item.tab.getAttribute('style');
-          item.tab.style.whiteSpace = 'nowrap';
-          item.tab.style.maxWidth = 'none';
-          item.tab.style.width = 'max-content';
-          if (item.tab.textContent !== item.textoFull) item.tab.textContent = item.textoFull;
-          pendentes.push(item);
-        }
-      });
-      if (!pendentes.length) return;
-      // Leitura em lote (1 reflow) após todas as escritas acima
-      pendentes.forEach(item => { item.larguraTexto = item.tab.offsetWidth; });
-      // Restaura estilos em lote
-      pendentes.forEach(item => {
-        larguraTabCache.set(item.textoFull, item.larguraTexto);
-        if (item.estiloOriginal === null) item.tab.removeAttribute('style');
-        else item.tab.setAttribute('style', item.estiloOriginal);
-      });
-    }
-
-    function ajustarTabs() {
-      const cards = document.querySelectorAll('.grade-panel.open .grade-block-card');
-      if (!cards.length) return;
-
-      // Fase de leitura: coleta dados sem escrever no DOM
-      const itens = [];
-      cards.forEach(card => {
-        const block = card.parentElement;
-        const tab = block ? block.querySelector('.grade-block-tab') : null;
-        if (!tab) return;
-        const textoFull = tab.dataset.full || tab.textContent.trim();
-        const textoShort = tab.dataset.short || abreviarDias(textoFull);
-        if (tab.dataset.short !== textoShort) tab.dataset.short = textoShort;
-        if (textoFull === textoShort) {
-          if (tab.textContent !== textoFull) tab.textContent = textoFull;
-          return;
-        }
-        const cardWidth = card.offsetWidth;
-        if (!cardWidth) return;
-        itens.push({ tab, textoFull, textoShort, cardWidth, raio: parseFloat(getComputedStyle(card).borderTopRightRadius) || 0 });
-      });
-
-      if (!itens.length) return;
-      medirLargurasTabs(itens);
-
-      // Fase de escrita: aplica decisão sem leituras de layout
-      itens.forEach(item => {
-        const limite = item.cardWidth - (item.raio + 12);
-        const alvo = item.larguraTexto > limite ? item.textoShort : item.textoFull;
-        if (item.tab.textContent !== alvo) item.tab.textContent = alvo;
-      });
-    }
-
-    let ajusteTabsRaf = 0;
-    function agendarAjusteTabs() {
-      if (ajusteTabsRaf) return;
-      ajusteTabsRaf = requestAnimationFrame(() => {
-        ajusteTabsRaf = 0;
-        ajustarTabs();
-      });
-    }
-
-    /* Um único ResizeObserver; ajustes em lote via rAF para evitar thrash. */
-    function observarTabs() {
-      const cards = document.querySelectorAll('.grade-panel.open .grade-block-card');
-      if (!('ResizeObserver' in window)) { ajustarTabs(); return; }
-      if (!observadorTabs) {
-        observadorTabs = new ResizeObserver(() => { agendarAjusteTabs(); });
-      }
-      observadorTabs.disconnect();
-      cards.forEach(card => observadorTabs.observe(card));
-      agendarAjusteTabs();
-    }
 
     /* Bloco de uma turma dentro da célula (desktop) */
     function blocoAula(it) {
@@ -1574,8 +1455,7 @@
         const cls = isSingle ? (isPaired ? 'is-paired' : 'is-full') : 'is-full';
         html += '<div class="grade-block ' + cls + '">';
         const diasFull = g.dias;
-        const diasShort = abreviarDias(diasFull);
-        html += '<div class="grade-block-tab ' + tabClass + '" data-full="' + escapeHtml(diasFull) + '" data-short="' + escapeHtml(diasShort) + '">' + escapeHtml(diasFull) + '</div>';
+        html += '<div class="grade-block-tab ' + tabClass + '">' + escapeHtml(diasFull) + '</div>';
         html += '<div class="grade-block-card">';
         g.lista.forEach(it => {
           html += '<div class="grade-cell">';
@@ -1803,7 +1683,6 @@
     function atualizarPainelAberto() {
       if (active.unit === null || active.grade === null) return;
       renderPanel(active.unit, active.grade);
-      observarTabs();
     }
 
     let suppressHeaderUntil = 0;
@@ -1845,7 +1724,6 @@
       renderPanel(unitIdx, grade);
       panel.classList.add('open');
       active = { unit: unitIdx, grade: grade };
-      requestAnimationFrame(() => observarTabs());
       updateButtons(unitIdx);
       if (prevUnit !== null && prevUnit !== unitIdx) updateButtons(prevUnit);
       scrollCardToTop(unitIdx);
@@ -2068,7 +1946,7 @@
       fitUnitAddresses();
       fitUnitTitles();
       fitHeroSlogan();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHeroSlogan(); ajustarTabs(); fitUnitTitles(); }).catch(() => {});
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHeroSlogan(); fitUnitTitles(); }).catch(() => {});
       carregarAulas().then(atualizarPainelAberto);
       document.getElementById('units-list').addEventListener('click', (e) => {
         const photo = e.target.closest('.unit-photo');
