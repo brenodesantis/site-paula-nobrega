@@ -389,8 +389,8 @@
       touch-action: manipulation;
     }
 
-    .grade-panel { display: grid; grid-template-rows: 0fr; overflow: hidden; border-top: 1px solid transparent; transition: border-color 0.2s ease; }
-    .grade-panel.open { grid-template-rows: 1fr; border-top-color: var(--borda); }
+    .grade-panel { display: none; border-top: 1px solid transparent; transition: border-color 0.2s ease; }
+    .grade-panel.open { display: grid; border-top-color: var(--borda); }
     .grade-inner { min-height: 0; overflow: hidden; }
     .grade-content { padding: 1rem 1.25rem 1.25rem; opacity: 0; transform: translateY(-4px); transition: opacity 0.16s ease, transform 0.16s ease; }
     .grade-panel.open .grade-content { opacity: 1; transform: translateY(0); }
@@ -1768,7 +1768,6 @@
       active = { unit: unitIdx, grade: grade };
       updateButtons(unitIdx);
       if (prevUnit !== null && prevUnit !== unitIdx) updateButtons(prevUnit);
-      scrollCardToTop(unitIdx);
     }
 
 
