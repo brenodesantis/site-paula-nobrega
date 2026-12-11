@@ -1262,6 +1262,7 @@
       estadoPlanilha = estado || (dadosAulas.length ? "pronta" : "vazia");
       dadosVersao++;
       gradeCache.clear();
+      preRenderAgendado = false;
       atualizarBotoesGrades();
     }
 
@@ -1651,35 +1652,39 @@
 
     /* Monta antecipadamente as grades (em tempo ocioso), já no DOM mas escondidas.
        Assim o clique só mostra o conteúdo pronto; se o clique vier antes, renderPanel faz fallback. */
+    let preRenderAgendado = false;
     function agendarPreRender() {
+      if (preRenderAgendado) return;
+      preRenderAgendado = true;
       const tarefas = [];
       unidadesInfo.forEach((u, idx) => {
         gradesVisiveis(u).forEach(g => { tarefas.push({ idx, g }); });
       });
       const passo = (deadline) => {
-        if (estadoPlanilha !== "pronta") return;
+        preRenderAgendado = false;
+        if (estadoPlanilha !== "pronta") { if (tarefas.length) agendarPreRender(); return; }
+        let fez = 0;
         while (tarefas.length) {
-          if (deadline && typeof deadline.timeRemaining === 'function' && deadline.timeRemaining() < 5 && tarefas.length > 1) {
-            break;
-          }
+          if (deadline && typeof deadline.timeRemaining === 'function' && deadline.timeRemaining() < 6 && fez > 0) break;
           const t = tarefas.shift();
-          // Só pré-monta se o painel estiver fechado (não atrapalha interação atual)
           const panel = document.getElementById(`panel-${t.idx}`);
           const aberto = panel && panel.classList.contains('open');
           if (!aberto) ensureGradeContent(t.idx, t.g);
-          else { // mantém cache pronto para a outra aba da mesma unidade
+          else {
             const k = dadosVersao + '|' + estadoPlanilha + '|' + t.idx + '|' + t.g;
             if (!gradeCache.has(k)) gradeCache.set(k, buildGradeContent(unidadesInfo[t.idx], t.g, t.idx));
           }
-          if (!deadline) break; // no fallback setTimeout, faz 1 por vez
+          fez++;
+          if (!deadline && fez >= 1) break; // escalona: 1 por vez fora do idle
         }
         if (tarefas.length) {
-          if (typeof requestIdleCallback === 'function') requestIdleCallback(passo, { timeout: 1500 });
-          else setTimeout(() => passo(null), 60);
+          preRenderAgendado = true;
+          if (typeof requestIdleCallback === 'function') requestIdleCallback(passo, { timeout: 1200 });
+          else setTimeout(() => passo(null), 80);
         }
       };
-      if (typeof requestIdleCallback === 'function') requestIdleCallback(passo, { timeout: 1500 });
-      else setTimeout(() => passo(null), 150);
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(passo, { timeout: 1200 });
+      else setTimeout(() => passo(null), 80);
     }
 
     function ensureGradeContent(unitIdx, grade) {
@@ -1985,6 +1990,13 @@
       fitHeroSlogan();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHeroSlogan(); fitUnitTitles(); }).catch(() => {});
       carregarAulas().then(atualizarPainelAberto);
+      const unidadesSection = document.getElementById('unidades');
+      if (unidadesSection && 'IntersectionObserver' in window) {
+        const preObs = new IntersectionObserver((entries) => {
+          if (entries.some(e => e.isIntersecting)) { agendarPreRender(); preObs.disconnect(); }
+        }, { rootMargin: '300px' });
+        preObs.observe(unidadesSection);
+      }
       document.getElementById('units-list').addEventListener('click', (e) => {
         const photo = e.target.closest('.unit-photo');
         if (photo) {
