@@ -479,7 +479,8 @@
       .grade-footer .grade-disclaimer--inline,
       .grade-footer .grade-disclaimer--warn { flex: 1 1 0; min-width: 0; width: auto; }
     }
-    .grade-disclaimer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #E6A23C; color: #fff; font-size: 0.8rem; font-weight: 800; flex: 0 0 auto; line-height: 1; }
+    .grade-disclaimer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #E6A23C; color: #fff; font-size: 1rem; font-weight: 800; flex: 0 0 auto; line-height: 1; }
+    .grade-disclaimer-icon--asterisk { font-size: 1.2rem; line-height: 1; height: 22px; width: 22px; padding-top: 0.22em; }
 
     /* Grade de horários dinâmica (acordeão por unidade) */
     .grade-blocks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 0.5rem; }
@@ -534,7 +535,7 @@
     .grade-cell-name { font-size: 0.96rem; font-weight: 500; color: #1C0644; line-height: 1.4; }
     .grade-cell-time { font-size: 1rem; font-weight: 700; color: #1C0644; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .grade-cell-pill { display: inline-block; border-radius: 999px; background: transparent; border: 2px solid #BD8E84; color: #1C0644; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.6rem; }
-    .grade-cell-mark { color: var(--rosa-apoio); font-weight: 700; font-size: 0.9em; line-height: 0; vertical-align: super; margin-left: 0.08em; }
+    .grade-cell-mark { color: var(--rosa-apoio); font-weight: 800; font-size: 1.35em; line-height: 0; vertical-align: super; margin-left: 0.1em; }
     .grade-note { margin: 1rem 0 0; font-size: 0.82rem; color: var(--roxo-texto); line-height: 1.45; opacity: 0.9; }
     .grade-note .grade-mark { color: var(--rosa-apoio); font-weight: 700; }
     @media (max-width: 720px) {
@@ -1590,7 +1591,7 @@
 
       const temNivelamento = items.some(it => it.temNivelamento);
       const nivelamentoInline = temNivelamento
-        ? '<div class="grade-disclaimer grade-disclaimer--inline grade-disclaimer--warn"><span class="grade-disclaimer-icon" aria-hidden="true">!</span><span><strong>Turma com nivelamento obrigatório.</strong></span></div>'
+        ? '<div class="grade-disclaimer grade-disclaimer--inline grade-disclaimer--warn"><span class="grade-disclaimer-icon grade-disclaimer-icon--asterisk" aria-hidden="true">*</span><span><strong>Turmas marcadas com * exigem nivelamento obrigatório.</strong></span></div>'
         : '';
 
       const temFaixaEtaria = items.some(it => it.faixaEtaria && String(it.faixaEtaria).trim());
