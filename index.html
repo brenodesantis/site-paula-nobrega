@@ -1514,7 +1514,7 @@
               </div>
             </div>
             <div class="grade-panel" id="panel-${idx}" data-panel-for="${idx}">
-              <div class="grade-inner"><div class="grade-content" id="panel-inner-${idx}"></div></div>
+              <div class="grade-inner" id="panel-inner-${idx}"></div>
             </div>
           </article>`;
       }).join('');
@@ -1649,34 +1649,71 @@
       });
     }
 
-    /* Monta antecipadamente o HTML de todas as grades (em tempo ocioso),
-       para o clique só trocar o conteúdo, sem trabalho pesado. */
+    /* Monta antecipadamente as grades (em tempo ocioso), já no DOM mas escondidas.
+       Assim o clique só mostra o conteúdo pronto; se o clique vier antes, renderPanel faz fallback. */
     function agendarPreRender() {
-      const tarefa = () => {
+      const tarefas = [];
+      unidadesInfo.forEach((u, idx) => {
+        gradesVisiveis(u).forEach(g => { tarefas.push({ idx, g }); });
+      });
+      const passo = (deadline) => {
         if (estadoPlanilha !== "pronta") return;
-        unidadesInfo.forEach((u, idx) => {
-          gradesVisiveis(u).forEach(g => {
-            const k = dadosVersao + '|' + estadoPlanilha + '|' + idx + '|' + g;
-            if (!gradeCache.has(k)) gradeCache.set(k, buildGradeContent(u, g, idx));
-          });
-        });
+        while (tarefas.length) {
+          if (deadline && typeof deadline.timeRemaining === 'function' && deadline.timeRemaining() < 5 && tarefas.length > 1) {
+            break;
+          }
+          const t = tarefas.shift();
+          // Só pré-monta se o painel estiver fechado (não atrapalha interação atual)
+          const panel = document.getElementById(`panel-${t.idx}`);
+          const aberto = panel && panel.classList.contains('open');
+          if (!aberto) ensureGradeContent(t.idx, t.g);
+          else { // mantém cache pronto para a outra aba da mesma unidade
+            const k = dadosVersao + '|' + estadoPlanilha + '|' + t.idx + '|' + t.g;
+            if (!gradeCache.has(k)) gradeCache.set(k, buildGradeContent(unidadesInfo[t.idx], t.g, t.idx));
+          }
+          if (!deadline) break; // no fallback setTimeout, faz 1 por vez
+        }
+        if (tarefas.length) {
+          if (typeof requestIdleCallback === 'function') requestIdleCallback(passo, { timeout: 1500 });
+          else setTimeout(() => passo(null), 60);
+        }
       };
-      if (typeof requestIdleCallback === 'function') requestIdleCallback(tarefa, { timeout: 1500 });
-      else setTimeout(tarefa, 150);
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(passo, { timeout: 1500 });
+      else setTimeout(() => passo(null), 150);
+    }
+
+    function ensureGradeContent(unitIdx, grade) {
+      const unit = unidadesInfo[unitIdx];
+      const inner = document.getElementById(`panel-inner-${unitIdx}`);
+      if (!inner || !unit) return null;
+      const cacheKey = dadosVersao + '|' + estadoPlanilha + '|' + unitIdx + '|' + grade;
+      let content = Array.from(inner.querySelectorAll('.grade-content')).find(el => el.dataset.grade === grade);
+      if (!content) {
+        content = document.createElement('div');
+        content.className = 'grade-content';
+        content.dataset.grade = grade;
+        content.style.display = 'none';
+        inner.appendChild(content);
+      }
+      if (content.dataset.gradeKey !== cacheKey) {
+        let html = gradeCache.get(cacheKey);
+        if (html === undefined) {
+          html = buildGradeContent(unit, grade, unitIdx);
+          gradeCache.set(cacheKey, html);
+        }
+        content.innerHTML = html;
+        content.dataset.gradeKey = cacheKey;
+      }
+      return content;
     }
 
     function renderPanel(unitIdx, grade) {
-      const unit = unidadesInfo[unitIdx];
       const inner = document.getElementById(`panel-inner-${unitIdx}`);
-      const cacheKey = dadosVersao + '|' + estadoPlanilha + '|' + unitIdx + '|' + grade;
-      if (inner.dataset.gradeKey === cacheKey) return;
-      let html = gradeCache.get(cacheKey);
-      if (html === undefined) {
-        html = buildGradeContent(unit, grade, unitIdx);
-        gradeCache.set(cacheKey, html);
-      }
-      inner.innerHTML = html;
-      inner.dataset.gradeKey = cacheKey;
+      if (!inner) return;
+      ensureGradeContent(unitIdx, grade);
+      inner.querySelectorAll('.grade-content').forEach(el => {
+        el.style.display = el.dataset.grade === grade ? '' : 'none';
+      });
     }
 
     /* Se a planilha terminar de carregar com um painel aberto, atualiza só ele */
